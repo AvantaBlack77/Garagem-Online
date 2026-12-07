@@ -1,0 +1,170 @@
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  padding: 28px 16px 20px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+.sidebar .brand {
+  margin: 0 5px 44px;
+}
+
+.nav-label {
+  margin: 0 13px 12px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.sidebar nav {
+  display: grid;
+  gap: 6px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 13px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.nav-link:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.nav-link[aria-current] {
+  background: var(--accent-bg);
+  color: white;
+}
+
+.nav-link .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 60px;
+}
+
+.local-profile {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+}
+
+.local-profile strong {
+  display: block;
+  font-size: 12px;
+}
+
+.local-profile small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.sidebar-about {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 10px 0;
+}
+
+.sidebar-about .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.close-menu,
+#open-menu {
+  display: none;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 72px;
+  padding: 12px 32px;
+  border-bottom: 1px solid var(--border);
+  background: var(--sidebar);
+}
+
+.header-path,
+.header-actions {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  font-size: 12px;
+}
+
+@media (max-width: 800px) {
+  .sidebar {
+    width: 250px;
+    transform: translateX(-100%);
+    transition: transform 0.2s;
+    z-index: 60;
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .close-menu {
+    display: flex;
+    position: absolute;
+    top: 13px;
+    right: 10px;
+    width: 28px;
+    height: 28px;
+  }
+
+  #open-menu {
+    display: flex;
+  }
+
+  .menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: #0009;
+  }
+
+  body.menu-open {
+    overflow: hidden;
+  }
+
+  .app-header {
+    padding: 12px 18px;
+    min-height: 65px;
+  }
+
+  .header-path {
+    gap: 9px;
+  }
+
+  .header-path .muted {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .header-actions .badge {
+    display: none;
+  }
+}

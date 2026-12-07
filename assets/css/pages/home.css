@@ -1,0 +1,123 @@
+@import url('../components/navigation.css');
+@import url('../components/search.css');
+@import url('../components/guide.css');
+@import url('../components/garage.css');
+@import url('../components/projects.css');
+@import url('../components/community.css');
+.app-main {
+  margin-left: var(--sidebar-width);
+  min-width: 0;
+}
+
+.workspace {
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 30px 32px 0;
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.page-heading h1 {
+  font-size: 30px;
+  letter-spacing: -0.8px;
+  margin: 5px 0 6px;
+}
+
+.page-heading p.muted {
+  font-size: 13px;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.side-panels {
+  display: grid;
+  gap: 20px;
+}
+
+.community-panel {
+  grid-column: 1/-1;
+}
+
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 23px 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+@media (max-width: 1050px) {
+  .workspace {
+    padding: 25px 22px 0;
+  }
+
+  .workspace-grid {
+    gap: 16px;
+  }
+
+  .project-body {
+    align-items: flex-start;
+  }
+
+  .project-body img {
+    width: 76px;
+  }
+}
+
+@media (max-width: 800px) {
+  .app-main {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 650px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .garage-summary {
+    min-height: 160px;
+  }
+
+  .page-heading > .button {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .workspace {
+    padding: 24px 16px 0;
+  }
+
+  .page-heading h1 {
+    font-size: 28px;
+  }
+
+  .page-heading p.muted {
+    font-size: 12px;
+  }
+
+  .app-footer {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .panel-heading {
+    padding: 14px 16px;
+  }
+
+  .panel-heading h2 {
+    font-size: 14px;
+  }
+}

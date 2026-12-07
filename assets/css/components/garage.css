@@ -1,0 +1,50 @@
+.garage-summary {
+  position: relative;
+  padding: 20px;
+  min-height: 186px;
+  overflow: hidden;
+}
+
+.bike-placeholder {
+  position: absolute;
+  right: 16px;
+  top: 25px;
+  color: var(--muted);
+  opacity: 0.16;
+}
+
+.bike-placeholder .icon {
+  width: 120px;
+  height: 85px;
+  stroke-width: 1.2;
+}
+
+.garage-summary h3 {
+  position: relative;
+  max-width: 80%;
+  font-size: 19px;
+  margin-top: 7px;
+}
+
+.garage-summary > .eyebrow {
+  overflow-wrap: anywhere;
+  max-width: 90%;
+}
+
+.garage-data {
+  position: relative;
+  display: flex;
+  gap: 36px;
+  margin-top: 20px;
+}
+
+.garage-data small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.garage-data strong {
+  font-size: 15px;
+  font-weight: 600;
+}

@@ -1,0 +1,30 @@
+// Publicações ilustrativas.
+export const posts = [
+  {
+    author: 'MecânicoRaiz',
+    initials: 'MR',
+    tag: 'Dica',
+    likes: 87,
+    title: 'Antes do próximo rolê: o que você confere?',
+    preview: 'Um checklist simples faz parte de uma boa viagem.',
+    text: 'Um checklist simples faz parte de uma boa viagem. Pneus, iluminação e documentação são pontos para lembrar. Para o procedimento de cada verificação, siga o manual e procure orientação profissional quando necessário.',
+  },
+  {
+    author: 'MotoLivre',
+    initials: 'ML',
+    tag: 'Projeto',
+    likes: 120,
+    title: 'Como organizar um projeto de personalização?',
+    preview: 'O começo do meu projeto de personalização.',
+    text: 'O começo do meu projeto de personalização: referências reunidas, orçamento definido e um plano para cada etapa. Qual detalhe você escolheria primeiro para dar a sua identidade à moto?',
+  },
+  {
+    author: 'AgroMotos',
+    initials: 'AM',
+    tag: 'Dúvida',
+    likes: 34,
+    title: 'Como vocês registram as manutenções?',
+    preview: 'Quero reunir os serviços e comprovantes em um lugar.',
+    text: 'Estou organizando as datas, a quilometragem e os comprovantes dos serviços. Como vocês mantêm esse histórico? Publicação de exemplo para demonstrar a comunidade.',
+  },
+];

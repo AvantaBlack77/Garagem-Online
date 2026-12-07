@@ -1,0 +1,7 @@
+/* Estilos compartilhados; os arquivos das páginas carregam seus componentes. */
+@import url('core/tokens.css');
+@import url('core/reset.css');
+@import url('components/buttons.css');
+@import url('components/panels.css');
+@import url('components/forms.css');
+@import url('components/ui.css');
