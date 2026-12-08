@@ -1,10 +1,10 @@
 # Garagem Digital
 
-Projeto acadêmico em HTML, CSS e JavaScript, sem bibliotecas externas ou etapa de build.
+Garagem Digital em HTML, CSS e JavaScript, sem bibliotecas externas ou etapa de build.
 
 ## Páginas
 
-- `index.html`: landing page com a apresentação do projeto.
+- `index.html`: landing page com galeria interativa de motos e acesso à garagem.
 - `home.html`: interface do produto, com pesquisa, guia do veículo, garagem, projetos e comunidade.
 
 ## Executar
@@ -39,6 +39,6 @@ assets/
 
 A camada de interface é pequena: templates HTML nativos são clonados com `template()` e preenchidos como texto com `fill()`. Abas, diálogos, ícones, botões e painéis são reutilizáveis. Os arquivos de página apenas inicializam os componentes; não há roteador, compilação ou framework externo.
 
-O guia possui cinco modelos. Tema, moto consultada, curtidas e garagem são salvos em `localStorage`, mantendo os dados da versão anterior. Não há login nem sincronização entre dispositivos. Comunidade e projetos são exemplos; consulte o manual da moto para especificações técnicas.
+O guia possui cinco modelos. Moto consultada, curtidas e garagem são salvos em `localStorage`, mantendo os dados da versão anterior. Não há login nem sincronização entre dispositivos. Comunidade e projetos são exemplos; consulte o manual da moto para especificações técnicas.
 
 As páginas antigas em `pages/` estão reservadas para desenvolvimento futuro.

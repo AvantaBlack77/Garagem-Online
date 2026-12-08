@@ -25,6 +25,6 @@ export const posts = [
     likes: 34,
     title: 'Como vocês registram as manutenções?',
     preview: 'Quero reunir os serviços e comprovantes em um lugar.',
-    text: 'Estou organizando as datas, a quilometragem e os comprovantes dos serviços. Como vocês mantêm esse histórico? Publicação de exemplo para demonstrar a comunidade.',
+    text: 'Estou organizando as datas, a quilometragem e os comprovantes dos serviços. Como vocês mantêm esse histórico?',
   },
 ];

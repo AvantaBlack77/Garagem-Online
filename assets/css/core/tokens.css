@@ -14,18 +14,3 @@
   --sidebar-width: 218px;
   --shadow: 0 16px 40px #0003;
 }
-
-html[data-theme='light'] {
-  color-scheme: light;
-  --bg: #f3f4f6;
-  --surface: #fff;
-  --surface-alt: #edeff3;
-  --sidebar: #fff;
-  --text: #242733;
-  --muted: #616777;
-  --border: #dce0e7;
-  --accent: #c3263e;
-  --accent-bg: #ae2338;
-  --blue: #286ca0;
-  --shadow: 0 16px 40px #25293312;
-}

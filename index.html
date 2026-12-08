@@ -1,8 +1,5 @@
 <!doctype html>
-<html
-  lang="pt-BR"
-  data-theme="dark"
->
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -15,7 +12,7 @@
     />
     <meta
       name="description"
-      content="Conheça a Garagem Digital: um projeto que reúne guia do veículo, organização da moto e comunidade."
+      content="Sua moto tem um lugar aqui. Guia do veículo, garagem e comunidade na Garagem Digital."
     />
     <title>Garagem Digital — Sua máquina merece atenção</title>
     <link
@@ -42,7 +39,7 @@
       <a
         class="brand"
         href="index.html"
-        aria-label="Garagem Digital — apresentação"
+        aria-label="Garagem Digital — início"
       >
         <span
           class="brand-icon"
@@ -56,24 +53,15 @@
           </strong>
         </span>
       </a>
-      <nav aria-label="Navegação">
+      <nav aria-label="Navegação principal">
         <a
           class="landing-nav-link"
-          href="#recursos"
+          href="home.html#comunidade"
         >
-          O projeto
+          Comunidade
         </a>
-        <button
-          class="icon-button"
-          id="theme-toggle"
-          type="button"
-          aria-label="Ativar tema claro"
-          aria-pressed="false"
-        >
-          <span data-icon="sun"></span>
-        </button>
         <a
-          class="button button-primary"
+          class="button button-secondary"
           href="home.html"
         >
           Acessar garagem
@@ -89,17 +77,32 @@
         class="landing-hero"
         aria-labelledby="landing-title"
       >
+        <img
+          class="landing-photo"
+          id="landing-photo"
+          src="assets/images/moto-urbana.jpg"
+          alt="Motociclista em uma moto preta passando por uma rua com grafites"
+          width="1600"
+          height="1067"
+          fetchpriority="high"
+        />
+        <div class="landing-shade"></div>
         <div class="landing-copy">
-          <p class="eyebrow">GARAGEM DIGITAL</p>
+          <p class="eyebrow">
+            <span></span>
+            SUA MOTO TEM UM LUGAR AQUI
+          </p>
           <h1 id="landing-title">
             Sua máquina
             <br />
             merece
+            <br />
             <em>atenção.</em>
           </h1>
-          <p>
-            Informações sobre sua moto, organização da garagem e troca de experiências em um só
-            lugar.
+          <p class="landing-description">
+            Conheça sua moto. Organize sua garagem.
+            <br />
+            Encontre quem compartilha a mesma paixão.
           </p>
           <a
             class="button button-primary"
@@ -108,64 +111,21 @@
             Abrir minha garagem
             <span data-icon="arrow"></span>
           </a>
-          <small>Projeto acadêmico · Acesso sem cadastro</small>
         </div>
-        <figure class="landing-photo">
-          <img
-            src="assets/images/moto-hero.jpg"
-            alt="Motociclista em uma estrada ao pôr do sol"
-            width="1800"
-            height="1200"
-            fetchpriority="high"
-          />
-          <figcaption>Garagem Digital · Duas rodas, um ponto de encontro.</figcaption>
-        </figure>
-      </section>
-      <section
-        class="landing-features"
-        id="recursos"
-        aria-labelledby="features-title"
-      >
-        <div class="section-heading">
-          <p class="eyebrow">O PROJETO</p>
-          <h2 id="features-title">O essencial para cuidar da sua moto.</h2>
-          <p class="muted">Uma primeira versão com foco em motos urbanas e funções simples.</p>
-        </div>
-        <div class="feature-grid">
-          <article class="panel feature-card">
-            <span data-icon="book"></span>
-            <h3>Guia do veículo</h3>
-            <p>Selecione um modelo e consulte orientações gerais de manutenção e cuidados.</p>
-          </article>
-          <article class="panel feature-card">
-            <span data-icon="garage"></span>
-            <h3>Minha garagem</h3>
-            <p>Organize o modelo, o apelido e a quilometragem da sua moto neste navegador.</p>
-          </article>
-          <article class="panel feature-card">
-            <span data-icon="users"></span>
-            <h3>Comunidade</h3>
-            <p>Explore exemplos de dúvidas, projetos e experiências de motociclistas.</p>
-          </article>
-        </div>
-      </section>
-      <section class="landing-end">
-        <div>
-          <h2>Conheça a interface.</h2>
-          <p class="muted">Pesquisa, guia e garagem disponíveis no painel.</p>
-        </div>
-        <a
-          class="button button-secondary"
-          href="home.html"
+        <div
+          class="gallery"
+          id="landing-gallery"
+          aria-hidden="true"
         >
-          Acessar o painel
-          <span data-icon="arrow"></span>
-        </a>
+          <span
+            class="gallery-indicators"
+            id="gallery-indicators"
+          ></span>
+        </div>
       </section>
+      <noscript>
+        <p class="panel-note">A garagem está disponível nos links acima.</p>
+      </noscript>
     </main>
-    <footer class="landing-footer">
-      <span>Garagem Digital · Projeto acadêmico</span>
-      <span>HTML, CSS e JavaScript · Sem cadastro</span>
-    </footer>
   </body>
 </html>

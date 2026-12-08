@@ -1,5 +1,5 @@
 import { renderIcons } from '../core/ui.js';
-import { initTheme } from '../components/theme.js';
+import { initGallery } from '../components/gallery.js';
 
 renderIcons();
-initTheme();
+initGallery();

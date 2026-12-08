@@ -1,8 +1,5 @@
 <!doctype html>
-<html
-  lang="pt-BR"
-  data-theme="dark"
->
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -116,15 +113,15 @@
         <div class="local-profile">
           <span class="avatar">GD</span>
           <div>
-            <strong>Garagem local</strong>
-            <small>Dados neste navegador</small>
+            <strong>Sua garagem</strong>
+            <small>Motos e projetos</small>
           </div>
         </div>
         <a
           class="sidebar-about"
           href="index.html"
         >
-          Sobre o projeto
+          Página inicial
           <span data-icon="arrow"></span>
         </a>
       </div>
@@ -152,16 +149,13 @@
           </span>
         </div>
         <div class="header-actions">
-          <span class="badge">Protótipo</span>
-          <button
-            class="icon-button"
-            id="theme-toggle"
-            type="button"
-            aria-label="Ativar tema claro"
-            aria-pressed="false"
+          <a
+            class="text-button"
+            href="#garagem"
           >
-            <span data-icon="sun"></span>
-          </button>
+            Minha garagem
+            <span data-icon="garage"></span>
+          </a>
         </div>
       </header>
       <div
@@ -336,7 +330,6 @@
                   </div>
                 </div>
               </div>
-              <p class="panel-note">Moto de exemplo · dados salvos localmente</p>
             </section>
             <section
               class="panel project-panel"
@@ -348,13 +341,12 @@
                   <span data-icon="tool"></span>
                   Projetos
                 </h2>
-                <span class="badge">Exemplos</span>
               </header>
               <div class="project-body">
                 <img
                   id="project-image"
                   src="assets/images/moto-projeto.jpg"
-                  alt="Moto ilustrativa de um projeto"
+                  alt="Moto de um projeto de personalização"
                   width="600"
                   height="360"
                   loading="lazy"
@@ -432,12 +424,11 @@
               class="posts"
               id="posts"
             ></div>
-            <p class="panel-note">Publicações, perfis e contagens ilustrativos.</p>
           </section>
         </div>
         <footer class="app-footer">
-          <span>Garagem Digital · Projeto acadêmico</span>
-          <span>Armazenamento local · Sem login</span>
+          <span>Garagem Digital</span>
+          <span>Guia · Garagem · Comunidade</span>
         </footer>
       </div>
       <noscript>
@@ -459,7 +450,6 @@
           <span data-icon="close"></span>
         </button>
       </header>
-      <p class="muted">As alterações ficam salvas neste navegador.</p>
       <form
         id="garage-form"
         class="form-stack"
@@ -511,9 +501,6 @@
         </button>
       </header>
       <div id="community-dialog-content"></div>
-      <p class="panel-note">
-        Conteúdo demonstrativo. Novas publicações e comentários fazem parte de uma etapa futura.
-      </p>
     </dialog>
     <dialog
       id="project-dialog"
@@ -535,8 +522,7 @@
         id="project-dialog-description"
       ></p>
       <p class="panel-note">
-        Exemplo de projeto. Alterações no veículo devem seguir a legislação e orientação
-        profissional.
+        Alterações no veículo devem seguir a legislação e orientação profissional.
       </p>
     </dialog>
     <p

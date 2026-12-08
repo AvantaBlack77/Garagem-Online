@@ -1,0 +1,22 @@
+/* Apenas um marcador visual; a troca de fotos não tem controles na interface. */
+.gallery {
+  position: absolute;
+  bottom: 30px;
+  right: 6%;
+}
+
+.gallery-indicators {
+  display: flex;
+  gap: 6px;
+}
+
+.gallery-indicators span {
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: #ffffff35;
+}
+
+.gallery-indicators .active {
+  background: var(--accent);
+}
