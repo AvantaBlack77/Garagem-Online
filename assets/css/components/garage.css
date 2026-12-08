@@ -48,3 +48,9 @@
   font-size: 15px;
   font-weight: 600;
 }
+
+@media (max-width: 650px) {
+  .garage-summary {
+    min-height: 160px;
+  }
+}

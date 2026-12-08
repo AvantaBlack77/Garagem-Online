@@ -1,4 +1,5 @@
 import { models } from '../data/models.js';
+import { formatModelLabel } from '../core/models.js';
 
 export function initSearch(onSelect) {
   const root = document.getElementById('moto-search-area');
@@ -22,22 +23,22 @@ export function initSearch(onSelect) {
 
   function choose(model) {
     onSelect(model.id);
-    close();
     input.value = '';
-    document.getElementById('model-select').focus();
+    input.focus();
+    close();
   }
 
   function render() {
     const found = matches();
     status.textContent = found.length
-      ? found.length + ' modelos encontrados'
+      ? found.length + (found.length === 1 ? ' modelo encontrado' : ' modelos encontrados')
       : 'Nenhum modelo encontrado. Tente Honda, Yamaha ou CG.';
     list.replaceChildren(
       ...found.map((model) => {
         const item = document.createElement('li');
         const button = document.createElement('button');
         button.type = 'button';
-        button.textContent = model.brand + ' ' + model.name + ' · ' + model.year;
+        button.textContent = formatModelLabel(model);
         button.addEventListener('click', () => choose(model));
         item.append(button);
         return item;

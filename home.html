@@ -80,34 +80,38 @@
           <span data-icon="home"></span>
           Visão geral
         </a>
-        <a
+        <button
           class="nav-link"
-          href="#guia"
+          type="button"
+          disabled
         >
           <span data-icon="book"></span>
           Guia do veículo
-        </a>
-        <a
+        </button>
+        <button
           class="nav-link"
-          href="#garagem"
+          type="button"
+          disabled
         >
           <span data-icon="garage"></span>
           Minha garagem
-        </a>
-        <a
+        </button>
+        <button
           class="nav-link"
-          href="#projetos"
+          type="button"
+          disabled
         >
           <span data-icon="tool"></span>
           Projetos
-        </a>
-        <a
+        </button>
+        <button
           class="nav-link"
-          href="#comunidade"
+          type="button"
+          disabled
         >
           <span data-icon="users"></span>
           Comunidade
-        </a>
+        </button>
       </nav>
       <div class="sidebar-bottom">
         <div class="local-profile">
@@ -148,15 +152,6 @@
             <span class="muted">/ Visão geral</span>
           </span>
         </div>
-        <div class="header-actions">
-          <a
-            class="text-button"
-            href="#garagem"
-          >
-            Minha garagem
-            <span data-icon="garage"></span>
-          </a>
-        </div>
       </header>
       <div
         class="workspace"
@@ -164,57 +159,8 @@
       >
         <div class="page-heading">
           <div>
-            <p class="eyebrow">PAINEL DA GARAGEM</p>
             <h1>Visão geral</h1>
-            <p class="muted">Consulte um modelo e organize os dados da sua moto.</p>
-          </div>
-          <a
-            class="button button-primary"
-            href="#garagem"
-          >
-            <span data-icon="garage"></span>
-            Minha garagem
-          </a>
-        </div>
-        <div
-          class="search-area"
-          id="moto-search-area"
-        >
-          <form
-            class="search-form"
-            role="search"
-          >
-            <span data-icon="search"></span>
-            <label
-              class="sr-only"
-              for="moto-search"
-            >
-              Pesquisar por marca, modelo ou ano
-            </label>
-            <input
-              id="moto-search"
-              type="search"
-              placeholder="Pesquisar por marca, modelo ou ano"
-              autocomplete="off"
-              aria-controls="search-results"
-            />
-            <button
-              class="button button-secondary"
-              type="submit"
-            >
-              Pesquisar
-            </button>
-          </form>
-          <div
-            class="search-results"
-            id="search-results"
-            hidden
-          >
-            <p
-              id="search-status"
-              role="status"
-            ></p>
-            <ul id="results-list"></ul>
+            <p class="muted">Um resumo da sua moto, dos projetos e da comunidade.</p>
           </div>
         </div>
         <div class="workspace-grid">
@@ -228,59 +174,58 @@
                 <span data-icon="book"></span>
                 Guia do veículo
               </h2>
-              <span class="badge">5 modelos</span>
+              <span
+                class="badge"
+                id="model-count"
+              ></span>
             </header>
             <div class="panel-body">
-              <label for="model-select">Modelo consultado</label>
-              <select id="model-select">
-                <option value="titan">Honda CG 160 Titan · 2024</option>
-              </select>
-            </div>
-            <div
-              class="tabs"
-              id="guide-tabs"
-              role="tablist"
-              aria-label="Informações do veículo"
-            >
-              <button
-                id="tab-maintenance"
-                type="button"
-                role="tab"
-                data-tab="maintenance"
-                aria-selected="true"
-                aria-controls="guide-content"
+              <div
+                class="search-area"
+                id="moto-search-area"
               >
-                Manutenção
-              </button>
-              <button
-                id="tab-specs"
-                type="button"
-                role="tab"
-                data-tab="specs"
-                aria-selected="false"
-                aria-controls="guide-content"
-                tabindex="-1"
-              >
-                Sobre a moto
-              </button>
-              <button
-                id="tab-care"
-                type="button"
-                role="tab"
-                data-tab="care"
-                aria-selected="false"
-                aria-controls="guide-content"
-                tabindex="-1"
-              >
-                Cuidados
-              </button>
+                <form
+                  class="search-form"
+                  role="search"
+                >
+                  <span data-icon="search"></span>
+                  <label
+                    class="sr-only"
+                    for="moto-search"
+                  >
+                    Pesquisar por marca, modelo ou ano
+                  </label>
+                  <input
+                    id="moto-search"
+                    type="search"
+                    placeholder="Pesquisar por marca, modelo ou ano"
+                    autocomplete="off"
+                    aria-controls="search-results"
+                  />
+                  <button
+                    class="button button-secondary"
+                    type="submit"
+                  >
+                    Pesquisar
+                  </button>
+                </form>
+                <div
+                  class="search-results"
+                  id="search-results"
+                  hidden
+                >
+                  <p
+                    id="search-status"
+                    role="status"
+                  ></p>
+                  <ul id="results-list"></ul>
+                </div>
+              </div>
             </div>
             <div
               id="guide-content"
               class="guide-content"
-              role="tabpanel"
-              aria-labelledby="tab-maintenance"
-              tabindex="0"
+              aria-live="polite"
             ></div>
             <p class="panel-note">
               <span data-icon="alert"></span>
@@ -298,13 +243,6 @@
                   <span data-icon="garage"></span>
                   Minha garagem
                 </h2>
-                <button
-                  class="text-button"
-                  id="edit-garage"
-                  type="button"
-                >
-                  Editar moto
-                </button>
               </header>
               <div class="garage-summary">
                 <div
@@ -365,39 +303,7 @@
                   >
                     Referências, orçamento e etapas da personalização.
                   </p>
-                  <button
-                    class="text-button"
-                    id="project-details"
-                    type="button"
-                  >
-                    Ver detalhes
-                    <span data-icon="arrow"></span>
-                  </button>
                 </div>
-              </div>
-              <div
-                class="carousel-controls"
-                role="group"
-                aria-label="Escolher projeto"
-              >
-                <button
-                  type="button"
-                  data-slide="0"
-                  aria-label="Projeto de personalização"
-                  aria-pressed="true"
-                ></button>
-                <button
-                  type="button"
-                  data-slide="1"
-                  aria-label="Projeto de viagem"
-                  aria-pressed="false"
-                ></button>
-                <button
-                  type="button"
-                  data-slide="2"
-                  aria-label="Projeto de manutenção"
-                  aria-pressed="false"
-                ></button>
               </div>
             </section>
           </div>
@@ -411,14 +317,6 @@
                 <span data-icon="users"></span>
                 Comunidade
               </h2>
-              <button
-                class="text-button"
-                id="all-posts"
-                type="button"
-              >
-                Ver publicações
-                <span data-icon="arrow"></span>
-              </button>
             </header>
             <div
               class="posts"
@@ -432,99 +330,9 @@
         </footer>
       </div>
       <noscript>
-        <p class="panel-note">Ative o JavaScript para usar a pesquisa, o guia e a garagem.</p>
+        <p class="panel-note">Ative o JavaScript para pesquisar modelos e carregar os resumos.</p>
       </noscript>
     </main>
-    <dialog
-      id="garage-dialog"
-      aria-labelledby="garage-dialog-title"
-    >
-      <header class="dialog-heading">
-        <h2 id="garage-dialog-title">Editar moto</h2>
-        <button
-          class="icon-button"
-          type="button"
-          data-close
-          aria-label="Fechar"
-        >
-          <span data-icon="close"></span>
-        </button>
-      </header>
-      <form
-        id="garage-form"
-        class="form-stack"
-      >
-        <label for="garage-select">Modelo</label>
-        <select
-          id="garage-select"
-          name="model"
-          required
-        ></select>
-        <label for="nickname">Apelido</label>
-        <input
-          id="nickname"
-          name="nickname"
-          maxlength="30"
-          placeholder="Minha moto"
-        />
-        <label for="mileage">Quilometragem</label>
-        <input
-          id="mileage"
-          name="mileage"
-          type="number"
-          min="0"
-          max="999999"
-          step="1"
-          required
-        />
-        <button
-          class="button button-primary"
-          type="submit"
-        >
-          Salvar alterações
-        </button>
-      </form>
-    </dialog>
-    <dialog
-      id="community-dialog"
-      aria-labelledby="community-dialog-title"
-    >
-      <header class="dialog-heading">
-        <h2 id="community-dialog-title">Publicações</h2>
-        <button
-          class="icon-button"
-          type="button"
-          data-close
-          aria-label="Fechar"
-        >
-          <span data-icon="close"></span>
-        </button>
-      </header>
-      <div id="community-dialog-content"></div>
-    </dialog>
-    <dialog
-      id="project-dialog"
-      aria-labelledby="project-dialog-title"
-    >
-      <header class="dialog-heading">
-        <h2 id="project-dialog-title">Projeto</h2>
-        <button
-          class="icon-button"
-          type="button"
-          data-close
-          aria-label="Fechar"
-        >
-          <span data-icon="close"></span>
-        </button>
-      </header>
-      <p
-        class="muted"
-        id="project-dialog-description"
-      ></p>
-      <p class="panel-note">
-        Alterações no veículo devem seguir a legislação e orientação profissional.
-      </p>
-    </dialog>
     <p
       class="notification"
       id="notification"
@@ -561,38 +369,6 @@
         <p
           class="muted"
           data-field="preview"
-        ></p>
-        <div class="post-actions">
-          <button
-            class="text-button"
-            type="button"
-            data-read
-          >
-            Ler publicação
-            <span data-icon="arrow"></span>
-          </button>
-          <button
-            class="like-button"
-            type="button"
-            data-like
-            aria-pressed="false"
-          >
-            <span data-icon="heart"></span>
-            <span data-count></span>
-          </button>
-        </div>
-      </article>
-    </template>
-    <template id="post-detail-template">
-      <article class="post-detail">
-        <span
-          class="eyebrow"
-          data-field="author"
-        ></span>
-        <h3 data-field="title"></h3>
-        <p
-          class="muted"
-          data-field="text"
         ></p>
       </article>
     </template>

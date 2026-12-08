@@ -1,7 +1,7 @@
 .search-area {
   position: relative;
   z-index: 3;
-  margin: 25px 0;
+  margin: 0;
 }
 
 .search-form {
@@ -39,9 +39,12 @@
 
 .search-results {
   position: absolute;
-  top: calc(100% + 7px);
+  top: calc(100% + 8px);
   left: 0;
   right: 0;
+  max-height: min(280px, 40dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 10px;
   border: 1px solid var(--border);
   border-radius: 8px;

@@ -24,7 +24,7 @@ export function initNavigation() {
     if (!sidebar.classList.contains('is-open')) return;
     if (event.key === 'Escape') toggle(false, true);
     if (event.key !== 'Tab') return;
-    const nodes = [...sidebar.querySelectorAll('a,button')].filter(
+    const nodes = [...sidebar.querySelectorAll('a,button:not(:disabled)')].filter(
       (node) => node.getClientRects().length,
     );
     const first = nodes[0],

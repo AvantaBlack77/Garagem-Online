@@ -1,4 +1,4 @@
-import { renderIcons, initDialogs } from '../core/ui.js';
+import { renderIcons } from '../core/ui.js';
 import { initNavigation } from '../components/navigation.js';
 import { initGuide } from '../components/guide.js';
 import { initSearch } from '../components/search.js';
@@ -8,7 +8,6 @@ import { initProjects } from '../components/projects.js';
 
 // A página apenas conecta os componentes; cada um cuida de sua própria função.
 renderIcons();
-initDialogs();
 initNavigation();
 const selectModel = initGuide();
 initSearch(selectModel);

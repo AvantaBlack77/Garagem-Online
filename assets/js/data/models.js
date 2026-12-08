@@ -6,7 +6,7 @@ export const models = [
     name: 'CG 160 Titan',
     year: 2024,
     description:
-      'Modelo da linha CG da Honda. Selecione as abas para consultar manutenção e cuidados.',
+      'Modelo da linha CG da Honda para acompanhar os cuidados da rotina.',
     focus: 'Inclua a verificação da transmissão por corrente na sua rotina.',
   },
   {

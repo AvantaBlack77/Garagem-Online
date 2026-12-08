@@ -1,6 +1,7 @@
 // Publicações ilustrativas.
 export const posts = [
   {
+    id: 'checklist-antes-do-role',
     author: 'MecânicoRaiz',
     initials: 'MR',
     tag: 'Dica',
@@ -10,6 +11,7 @@ export const posts = [
     text: 'Um checklist simples faz parte de uma boa viagem. Pneus, iluminação e documentação são pontos para lembrar. Para o procedimento de cada verificação, siga o manual e procure orientação profissional quando necessário.',
   },
   {
+    id: 'planejar-personalizacao',
     author: 'MotoLivre',
     initials: 'ML',
     tag: 'Projeto',
@@ -19,6 +21,7 @@ export const posts = [
     text: 'O começo do meu projeto de personalização: referências reunidas, orçamento definido e um plano para cada etapa. Qual detalhe você escolheria primeiro para dar a sua identidade à moto?',
   },
   {
+    id: 'registro-manutencoes',
     author: 'AgroMotos',
     initials: 'AM',
     tag: 'Dúvida',

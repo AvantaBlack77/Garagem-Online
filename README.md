@@ -37,8 +37,12 @@ assets/
   images/              # fotografias e ícones
 ```
 
-A camada de interface é pequena: templates HTML nativos são clonados com `template()` e preenchidos como texto com `fill()`. Abas, diálogos, ícones, botões e painéis são reutilizáveis. Os arquivos de página apenas inicializam os componentes; não há roteador, compilação ou framework externo.
+A camada de interface é pequena: templates HTML nativos são clonados com `template()` e preenchidos como texto com `fill()`. Ícones, botões e painéis compartilham estilos e utilitários. Os arquivos de página apenas inicializam os componentes; não há roteador, compilação ou framework externo.
 
-O guia possui cinco modelos. Moto consultada, curtidas e garagem são salvos em `localStorage`, mantendo os dados da versão anterior. Não há login nem sincronização entre dispositivos. Comunidade e projetos são exemplos; consulte o manual da moto para especificações técnicas.
+A Visão Geral tem uma única pesquisa dentro do guia, com resumo do modelo selecionado. A contagem de modelos vem dos dados e sua formatação é compartilhada em `js/core/models.js`.
 
-As páginas antigas em `pages/` estão reservadas para desenvolvimento futuro.
+Guia do veículo, Minha garagem, Projetos e Comunidade ficam desativados no menu. A tela mostra a garagem salva neste navegador, um projeto e duas publicações de exemplo, sem modais, edição, carrossel ou curtidas.
+
+A seleção do guia continua salva em `localStorage`. Os dados anteriores de garagem e curtidas são preservados; a garagem é apenas consultada nesta etapa. Não há login nem sincronização entre dispositivos. Consulte o manual da moto para especificações técnicas.
+
+Os estilos responsivos de cada componente ficam no seu próprio arquivo; `css/pages/` concentra o layout das páginas.

@@ -37,7 +37,7 @@
   font-size: 13px;
 }
 
-.nav-link:hover {
+.nav-link:not(:disabled):hover {
   background: var(--surface-alt);
   color: var(--text);
 }
@@ -105,8 +105,7 @@
   background: var(--sidebar);
 }
 
-.header-path,
-.header-actions {
+.header-path {
   display: flex;
   gap: 13px;
   align-items: center;
@@ -163,8 +162,14 @@
   }
 }
 
-@media (max-width: 400px) {
-  .header-actions .badge {
-    display: none;
-  }
+button.nav-link {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.nav-link:disabled {
+  cursor: default;
+  color: var(--muted);
 }

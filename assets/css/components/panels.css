@@ -46,3 +46,13 @@
   height: 18px;
   color: var(--accent);
 }
+
+@media (max-width: 480px) {
+  .panel-heading {
+    padding: 14px 16px;
+  }
+
+  .panel-heading h2 {
+    font-size: 14px;
+  }
+}

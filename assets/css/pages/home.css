@@ -37,6 +37,7 @@
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   gap: 20px;
   align-items: start;
+  margin-top: 24px;
 }
 
 .side-panels {
@@ -65,14 +66,6 @@
   .workspace-grid {
     gap: 16px;
   }
-
-  .project-body {
-    align-items: flex-start;
-  }
-
-  .project-body img {
-    width: 76px;
-  }
 }
 
 @media (max-width: 800px) {
@@ -84,14 +77,6 @@
 @media (max-width: 650px) {
   .workspace-grid {
     grid-template-columns: 1fr;
-  }
-
-  .garage-summary {
-    min-height: 160px;
-  }
-
-  .page-heading > .button {
-    display: none;
   }
 }
 
@@ -111,13 +96,5 @@
   .app-footer {
     flex-direction: column;
     gap: 5px;
-  }
-
-  .panel-heading {
-    padding: 14px 16px;
-  }
-
-  .panel-heading h2 {
-    font-size: 14px;
   }
 }
