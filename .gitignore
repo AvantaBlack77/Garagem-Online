@@ -1,3 +1,4 @@
 node_modules/
 .codex/
 data/posts/*.json
+!data/posts/exemplo-*.json

@@ -22,6 +22,10 @@ O formulário envia título e descrição para o servidor local. Cada publicaç�
 `data/posts/<id>.json` e aparece no início da comunidade. Ao atualizar a página ou reiniciar o
 servidor, as postagens são carregadas novamente desses arquivos.
 
+Os cinco arquivos `data/posts/exemplo-*.json` são postagens fictícias versionadas para a
+demonstração. O `.gitignore` abre uma exceção para esses exemplos; os JSONs gerados pelo
+formulário continuam apenas no computador.
+
 O Live Server também exibe o site, mas a publicação de arquivos requer o servidor Node acima.
 Os módulos JavaScript precisam de HTTP; abrir o HTML por duplo clique não carrega os módulos.
 
