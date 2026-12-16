@@ -1,5 +1,12 @@
 # Fotografias
 
+- `garagem-online-logo.jpeg`: imagem fornecida pelo autor do projeto. A marca usa um recorte
+  visual centralizado na moto, definido em `.brand-mark` no CSS, preservando o arquivo original.
+- `cg-titan-2024.jpg`: CG 160 Titan, imagem creditada à Honda no portal Agora Motor:
+  https://www.motoragora.com.br/honda-cg-160-titan-2024/
+- `nmax-connected.jpg`: imagem de produto da Yamaha NMax Connected:
+  https://www.yamaha-motor.com.br/product/nmax-abs-connected-151482
+
 Fotografias do Unsplash e Pexels, armazenadas localmente para que a tela não dependa de imagens externas durante o uso. São ilustrativas e não representam os modelos do catálogo.
 
 - `moto-hero.jpg`: https://images.unsplash.com/photo-1558981806-ec527fa84c39

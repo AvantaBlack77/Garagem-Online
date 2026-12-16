@@ -1,0 +1,3 @@
+node_modules/
+.codex/
+data/posts/*.json

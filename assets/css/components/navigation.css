@@ -13,6 +13,11 @@
 
 .sidebar .brand {
   margin: 0 5px 44px;
+  font-size: 13px;
+}
+
+.sidebar .brand strong {
+  font-size: 19px;
 }
 
 .nav-label {
@@ -34,7 +39,7 @@
   padding: 12px 13px;
   border-radius: 6px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .nav-link:not(:disabled):hover {
@@ -42,7 +47,8 @@
   color: var(--text);
 }
 
-.nav-link[aria-current] {
+.nav-link[aria-current],
+.nav-link[aria-current]:hover {
   background: var(--accent-bg);
   color: white;
 }
@@ -67,7 +73,7 @@
 
 .local-profile strong {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .local-profile small {

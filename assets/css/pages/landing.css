@@ -108,7 +108,7 @@
 }
 
 .landing-copy h1 em {
-  color: #f04b5e;
+  color: var(--accent);
   font-style: normal;
 }
 
@@ -167,14 +167,9 @@
     font-size: 17px;
   }
 
-  .landing-header .brand-icon {
-    width: 38px;
+  .landing-header .brand-mark {
+    width: 56px;
     height: 38px;
-  }
-
-  .landing-header .brand-icon .icon {
-    width: 30px;
-    height: 25px;
   }
 
   .landing-header .button {

@@ -12,9 +12,9 @@
     />
     <meta
       name="description"
-      content="Painel da Garagem Digital: consulta de modelos, guia e garagem local."
+      content="Painel da Garagem Online: consulta de modelos, guia e garagem local."
     />
-    <title>Visão geral · Garagem Digital</title>
+    <title>Visão geral · Garagem Online</title>
     <link
       rel="stylesheet"
       href="assets/css/base.css"
@@ -48,16 +48,20 @@
       <a
         class="brand"
         href="home.html"
-        aria-label="Garagem Digital — início"
+        aria-label="Garagem Online — início"
       >
-        <span
-          class="brand-icon"
-          data-icon="bike"
-        ></span>
+        <span class="brand-mark">
+          <img
+            src="assets/images/garagem-online-logo.jpeg"
+            alt=""
+            width="1600"
+            height="1600"
+          />
+        </span>
         <span>
           GARAGEM
           <strong>
-            DIGITAL
+            ONLINE
             <span class="accent">.</span>
           </strong>
         </span>
@@ -80,42 +84,38 @@
           <span data-icon="home"></span>
           Visão geral
         </a>
-        <button
+        <a
           class="nav-link"
-          type="button"
-          disabled
+          href="#guia"
         >
           <span data-icon="book"></span>
           Guia do veículo
-        </button>
-        <button
+        </a>
+        <a
           class="nav-link"
-          type="button"
-          disabled
+          href="#garagem"
         >
           <span data-icon="garage"></span>
           Minha garagem
-        </button>
-        <button
+        </a>
+        <a
           class="nav-link"
-          type="button"
-          disabled
+          href="#projetos"
         >
           <span data-icon="tool"></span>
           Projetos
-        </button>
-        <button
+        </a>
+        <a
           class="nav-link"
-          type="button"
-          disabled
+          href="#comunidade"
         >
           <span data-icon="users"></span>
           Comunidade
-        </button>
+        </a>
       </nav>
       <div class="sidebar-bottom">
         <div class="local-profile">
-          <span class="avatar">GD</span>
+          <span class="avatar">GO</span>
           <div>
             <strong>Sua garagem</strong>
             <small>Motos e projetos</small>
@@ -148,186 +148,927 @@
             <span data-icon="menu"></span>
           </button>
           <span>
-            Garagem Digital
-            <span class="muted">/ Visão geral</span>
+            Garagem Online
+            <span
+              class="muted"
+              id="current-page"
+            >
+              / Visão geral
+            </span>
           </span>
         </div>
       </header>
-      <div
-        class="workspace"
-        id="inicio"
-      >
+      <div class="workspace">
         <div class="page-heading">
           <div>
-            <h1>Visão geral</h1>
-            <p class="muted">Um resumo da sua moto, dos projetos e da comunidade.</p>
+            <h1 id="page-title">Visão geral</h1>
+            <p
+              class="muted"
+              id="page-description"
+            >
+              Um resumo da sua moto e dos projetos.
+            </p>
           </div>
         </div>
-        <div class="workspace-grid">
-          <section
-            class="panel guide-panel"
-            id="guia"
-            aria-labelledby="guide-title"
-          >
-            <header class="panel-heading">
-              <h2 id="guide-title">
-                <span data-icon="book"></span>
+        <!-- Visão geral: apenas resumos e atalhos para os painéis. -->
+        <section
+          class="product-view"
+          id="inicio"
+          data-view
+          aria-labelledby="page-title"
+        >
+          <div class="overview-shortcuts">
+            <a
+              class="panel overview-link"
+              href="#garagem"
+            >
+              <span data-icon="garage">
+              </span>
+              <h2>
+                Minha garagem
+              </h2>
+              <p class="muted">
+                Ficha do veículo e histórico de serviços.
+              </p>
+              <span class="accent">
+                Ver meus veículos →
+              </span>
+            </a>
+            <a
+              class="panel overview-link"
+              href="#guia"
+            >
+              <span data-icon="book">
+              </span>
+              <h2>
                 Guia do veículo
               </h2>
-              <span
-                class="badge"
-                id="model-count"
-              ></span>
-            </header>
-            <div class="panel-body">
-              <div
-                class="search-area"
-                id="moto-search-area"
-              >
-                <form
-                  class="search-form"
-                  role="search"
-                >
-                  <span data-icon="search"></span>
-                  <label
-                    class="sr-only"
-                    for="moto-search"
-                  >
-                    Pesquisar por marca, modelo ou ano
-                  </label>
-                  <input
-                    id="moto-search"
-                    type="search"
-                    placeholder="Pesquisar por marca, modelo ou ano"
-                    autocomplete="off"
-                    aria-controls="search-results"
-                  />
-                  <button
-                    class="button button-secondary"
-                    type="submit"
-                  >
-                    Pesquisar
-                  </button>
-                </form>
-                <div
-                  class="search-results"
-                  id="search-results"
-                  hidden
-                >
-                  <p
-                    id="search-status"
-                    role="status"
-                  ></p>
-                  <ul id="results-list"></ul>
-                </div>
-              </div>
-            </div>
-            <div
-              id="guide-content"
-              class="guide-content"
-              aria-live="polite"
-            ></div>
-            <p class="panel-note">
-              <span data-icon="alert"></span>
-              Confira medidas, produtos e intervalos no manual do ano e da versão.
-            </p>
-          </section>
-          <div class="side-panels">
-            <section
-              class="panel garage-panel"
-              id="garagem"
-              aria-labelledby="garage-title"
+              <p class="muted">
+                3 módulos com vídeos e guias para explorar.
+              </p>
+              <span class="accent">
+                Explorar conteúdos →
+              </span>
+            </a>
+            <a
+              class="panel overview-link"
+              href="#projetos"
             >
+              <span data-icon="tool">
+              </span>
+              <h2>
+                Projeto em andamento
+              </h2>
+              <p class="muted">
+                Personalização da moto · 1 de 3 etapas concluída.
+              </p>
+              <span class="accent">
+                Acompanhar projeto →
+              </span>
+            </a>
+          </div>
+          <div class="product-columns">
+            <section class="panel">
               <header class="panel-heading">
-                <h2 id="garage-title">
-                  <span data-icon="garage"></span>
-                  Minha garagem
+                <h2>
+                  Continuar de onde parou
                 </h2>
               </header>
-              <div class="garage-summary">
-                <div
-                  class="bike-placeholder"
-                  aria-hidden="true"
-                  data-icon="bike"
-                ></div>
-                <span
-                  class="eyebrow"
-                  id="garage-nickname"
-                >
-                  Minha moto
+              <div class="panel-body resume-content">
+                <span class="eyebrow">
+                  GUIA DO VEÍCULO · MÓDULO 01
                 </span>
-                <h3 id="garage-model">Honda CG 160 Titan</h3>
-                <div class="garage-data">
-                  <div>
-                    <small>Ano</small>
-                    <strong id="garage-year">2024</strong>
-                  </div>
-                  <div>
-                    <small>Quilometragem</small>
-                    <strong id="garage-mileage">0 km</strong>
-                  </div>
-                </div>
+                <h3>
+                  Conheça a CG 160 Titan
+                </h3>
+                <p class="muted">
+                  A apresentação do modelo é o ponto de partida para explorar o guia.
+                </p>
+                <a
+                  class="button button-secondary"
+                  href="#guia"
+                >
+                  Continuar no guia →
+                </a>
               </div>
             </section>
-            <section
-              class="panel project-panel"
-              id="projetos"
-              aria-labelledby="projects-title"
-            >
+            <section class="panel">
               <header class="panel-heading">
-                <h2 id="projects-title">
-                  <span data-icon="tool"></span>
-                  Projetos
+                <h2>
+                  Próximos passos
                 </h2>
               </header>
-              <div class="project-body">
-                <img
-                  id="project-image"
-                  src="assets/images/moto-projeto.jpg"
-                  alt="Moto de um projeto de personalização"
-                  width="600"
-                  height="360"
-                  loading="lazy"
-                />
-                <div>
-                  <span
-                    class="eyebrow"
-                    id="project-category"
-                  >
-                    Planejamento
+              <ul class="activity-list">
+                <li>
+                  <span class="step-number">
+                    01
                   </span>
-                  <h3 id="project-title">Personalização da moto</h3>
-                  <p
-                    id="project-description"
-                    class="muted"
-                  >
-                    Referências, orçamento e etapas da personalização.
-                  </p>
-                </div>
-              </div>
+                  <div>
+                    <strong>
+                      Organizar os comprovantes
+                    </strong>
+                    <p class="muted">
+                      Reunir os registros de serviços na garagem.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-number">
+                    02
+                  </span>
+                  <div>
+                    <strong>
+                      Comparar as referências do projeto
+                    </strong>
+                    <p class="muted">
+                      Escolher os próximos detalhes da personalização.
+                    </p>
+                  </div>
+                </li>
+              </ul>
             </section>
           </div>
-          <section
-            class="panel community-panel"
-            id="comunidade"
-            aria-labelledby="community-title"
+          <a
+            class="community-shortcut"
+            href="#comunidade"
           >
-            <header class="panel-heading">
-              <h2 id="community-title">
-                <span data-icon="users"></span>
-                Comunidade
+            <span data-icon="users">
+            </span>
+            <div>
+              <strong>
+                Uma experiência para compartilhar?
+              </strong>
+              <p class="muted">
+                Veja os relatos e publique o seu na comunidade.
+              </p>
+            </div>
+            <span class="accent">
+              Abrir comunidade →
+            </span>
+          </a>
+        </section>
+        <!-- Guia: uma aula aberta e os módulos ao lado. -->
+        <section
+          class="product-view"
+          id="guia"
+          data-view
+          aria-labelledby="page-title"
+          hidden
+        >
+          <div class="view-toolbar">
+            <div class="context-label">
+              <span data-icon="book">
+              </span>
+              <strong>
+                Honda CG 160 Titan
+              </strong>
+              <span class="muted">
+                2024 · Guia do proprietário
+              </span>
+            </div>
+            <button
+              class="button button-secondary"
+              type="button"
+            >
+              Trocar veículo
+            </button>
+          </div>
+          <div class="learning-layout">
+            <article class="lesson-view">
+              <details class="lesson-video">
+                <summary aria-label="Reproduzir vídeo da aula">
+                  <img
+                    src="assets/images/cg-titan-2024.jpg"
+                    alt="Honda CG 160 Titan — capa da aula"
+                    width="1024"
+                    height="576"
+                  />
+                  <span class="video-play" aria-hidden="true">▶</span>
+                  <span class="video-caption">CONHEÇA A CG 160 TITAN</span>
+                </summary>
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/WK7afMqcOVk"
+                  title="Apresentação da CG 160 Titan — Honda Motos Brasil"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                >
+                </iframe>
+              </details>
+              <div class="lesson-toolbar">
+                <span class="eyebrow">
+                  MÓDULO 01 · AULA 01
+                </span>
+                <span class="badge">
+                  Vídeo
+                </span>
+              </div>
+              <h2>
+                Conheça a CG 160 Titan
               </h2>
+              <p class="muted">
+                Uma apresentação do modelo para começar sua trilha. Vídeo do canal Honda Motos Brasil.
+              </p>
+              <div class="lesson-actions">
+                <button
+                  class="button button-secondary"
+                  type="button"
+                >
+                  Marcar como concluída
+                </button>
+                <button
+                  class="button button-primary"
+                  type="button"
+                >
+                  Próxima aula →
+                </button>
+              </div>
+              <section class="lesson-notes">
+                <h3>
+                  Sobre esta aula
+                </h3>
+                <p>
+                  Conheça a proposta da moto e os detalhes apresentados pela fabricante. Na sequência, veja como encontrar o manual do ano e da versão do seu veículo.
+                </p>
+                <a
+                  class="text-button"
+                  href="https://www.youtube.com/watch?v=WK7afMqcOVk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Assistir no canal original ↗
+                </a>
+              </section>
+            </article>
+            <aside
+              class="panel lesson-sidebar"
+              aria-label="Conteúdo do guia"
+            >
+              <header class="panel-heading">
+                <div>
+                  <h2>
+                    Conteúdo do guia
+                  </h2>
+                  <p class="muted">
+                    3 módulos · 6 aulas
+                  </p>
+                </div>
+              </header>
+              <div class="lesson-search">
+                <label
+                  class="sr-only"
+                  for="lesson-search"
+                >
+                  Pesquisar conteúdos
+                </label>
+                <input
+                  id="lesson-search"
+                  type="search"
+                  placeholder="Pesquisar uma aula…"
+                />
+                <p
+                  id="lesson-status"
+                  role="status"
+                >
+                </p>
+              </div>
+              <div id="course-modules">
+                <details
+                  class="course-module"
+                  open
+                >
+                  <summary>
+                    <span class="step-number">
+                      01
+                    </span>
+                    <span>
+                      <strong>
+                        Conhecendo sua moto
+                      </strong>
+                      <small>
+                        2 aulas
+                      </small>
+                    </span>
+                  </summary>
+                  <button
+                    class="lesson lesson-selected"
+                    type="button"
+                    data-lesson
+                    aria-current="true"
+                  >
+                    <span class="lesson-symbol">
+                      ▶
+                    </span>
+                    <span>
+                      <strong>
+                        Conheça a CG 160 Titan
+                      </strong>
+                      <small>
+                        Vídeo · Você está aqui
+                      </small>
+                    </span>
+                  </button>
+                  <button
+                    class="lesson"
+                    type="button"
+                    data-lesson
+                  >
+                    <span class="lesson-symbol">
+                      02
+                    </span>
+                    <span>
+                      <strong>
+                        O manual do proprietário
+                      </strong>
+                      <small>
+                        Guia de leitura
+                      </small>
+                    </span>
+                  </button>
+                </details>
+                <details
+                  class="course-module"
+                  open
+                >
+                  <summary>
+                    <span class="step-number">
+                      02
+                    </span>
+                    <span>
+                      <strong>
+                        Cuidados da rotina
+                      </strong>
+                      <small>
+                        2 aulas
+                      </small>
+                    </span>
+                  </summary>
+                  <button
+                    class="lesson"
+                    type="button"
+                    data-lesson
+                  >
+                    <span class="lesson-symbol">
+                      03
+                    </span>
+                    <span>
+                      <strong>
+                        Plano de manutenção
+                      </strong>
+                      <small>
+                        Vídeo
+                      </small>
+                    </span>
+                  </button>
+                  <button
+                    class="lesson"
+                    type="button"
+                    data-lesson
+                  >
+                    <span class="lesson-symbol">
+                      04
+                    </span>
+                    <span>
+                      <strong>
+                        Histórico de serviços
+                      </strong>
+                      <small>
+                        Guia de organização
+                      </small>
+                    </span>
+                  </button>
+                </details>
+                <details class="course-module">
+                  <summary>
+                    <span class="step-number">
+                      03
+                    </span>
+                    <span>
+                      <strong>
+                        Seu próximo projeto
+                      </strong>
+                      <small>
+                        2 aulas
+                      </small>
+                    </span>
+                  </summary>
+                  <button
+                    class="lesson"
+                    type="button"
+                    data-lesson
+                  >
+                    <span class="lesson-symbol">
+                      05
+                    </span>
+                    <span>
+                      <strong>
+                        Referências de personalização
+                      </strong>
+                      <small>
+                        Vídeo
+                      </small>
+                    </span>
+                  </button>
+                  <button
+                    class="lesson"
+                    type="button"
+                    data-lesson
+                  >
+                    <span class="lesson-symbol">
+                      06
+                    </span>
+                    <span>
+                      <strong>
+                        Planejar um projeto
+                      </strong>
+                      <small>
+                        Guia de planejamento
+                      </small>
+                    </span>
+                  </button>
+                </details>
+              </div>
+            </aside>
+          </div>
+        </section>
+        <!-- Garagem: lista de veículos, ficha selecionada e ações demonstrativas. -->
+        <section
+          class="product-view"
+          id="garagem"
+          data-view
+          aria-labelledby="page-title"
+          hidden
+        >
+          <div class="view-toolbar">
+            <p class="muted">
+              2 veículos na sua garagem
+            </p>
+            <button
+              class="button button-primary"
+              type="button"
+            >
+              + Adicionar veículo
+            </button>
+          </div>
+          <div class="garage-layout">
+            <aside
+              class="panel vehicle-list"
+              aria-label="Meus veículos"
+            >
+              <header class="panel-heading">
+                <h2>
+                  Meus veículos
+                </h2>
+              </header>
+              <button
+                class="vehicle-choice is-selected"
+                type="button"
+                aria-pressed="true"
+              >
+                <img
+                  src="assets/images/cg-titan-2024.jpg"
+                  alt=""
+                  width="80"
+                  height="64"
+                />
+                <span>
+                  <strong>
+                    Minha CG
+                  </strong>
+                  <small>
+                    CG 160 Titan · 2024
+                  </small>
+                  <span class="accent">
+                    Selecionado
+                  </span>
+                </span>
+              </button>
+              <button
+                class="vehicle-choice"
+                type="button"
+                aria-pressed="false"
+              >
+                <img
+                  src="assets/images/nmax-connected.jpg"
+                  alt=""
+                  width="80"
+                  height="64"
+                />
+                <span>
+                  <strong>
+                    Fim de semana
+                  </strong>
+                  <small>
+                    NMax Connected · 2026
+                  </small>
+                </span>
+              </button>
+            </aside>
+            <div class="vehicle-detail">
+              <article class="panel vehicle-profile">
+                <img
+                  class="vehicle-main-photo"
+                  src="assets/images/cg-titan-2024.jpg"
+                  alt="Honda CG 160 Titan"
+                  width="1024"
+                  height="576"
+                />
+                <div class="vehicle-profile-info">
+                  <span class="eyebrow">
+                    MINHA CG · VEÍCULO PRINCIPAL
+                  </span>
+                  <h2>
+                    Honda CG 160 Titan
+                  </h2>
+                  <p class="muted">
+                    Sua companheira do dia a dia.
+                  </p>
+                  <dl class="vehicle-facts">
+                    <div>
+                      <dt>
+                        Ano
+                      </dt>
+                      <dd>
+                        2024
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>
+                        Quilometragem
+                      </dt>
+                      <dd>
+                        8.240 km
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>
+                        Uso
+                      </dt>
+                      <dd>
+                        Dia a dia
+                      </dd>
+                    </div>
+                  </dl>
+                  <div class="inline-actions">
+                    <button
+                      class="button button-secondary"
+                      type="button"
+                    >
+                      Editar veículo
+                    </button>
+                    <button
+                      class="text-button"
+                      type="button"
+                    >
+                      Atualizar km
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <section class="panel service-history">
+                <header class="panel-heading">
+                  <h2>
+                    Histórico de serviços
+                  </h2>
+                  <button
+                    class="button button-secondary"
+                    type="button"
+                  >
+                    + Registrar serviço
+                  </button>
+                </header>
+                <div class="table-scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>
+                          Data
+                        </th>
+                        <th>
+                          Serviço
+                        </th>
+                        <th>
+                          Quilometragem
+                        </th>
+                        <th>
+                          Local
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          02 dez. 2026
+                        </td>
+                        <td>
+                          <strong>
+                            Revisão geral
+                          </strong>
+                          <small>
+                            Comprovante anexado
+                          </small>
+                        </td>
+                        <td>
+                          7.800 km
+                        </td>
+                        <td>
+                          Oficina do bairro
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          18 out. 2026
+                        </td>
+                        <td>
+                          <strong>
+                            Troca de óleo
+                          </strong>
+                          <small>
+                            Registro do proprietário
+                          </small>
+                        </td>
+                        <td>
+                          6.200 km
+                        </td>
+                        <td>
+                          Oficina do bairro
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="panel next-care">
+                <div>
+                  <span class="eyebrow">
+                    PRÓXIMO CUIDADO
+                  </span>
+                  <h3>
+                    Conferir o plano de manutenção
+                  </h3>
+                  <p class="muted">
+                    Veja no manual quais serviços acompanham a próxima revisão.
+                  </p>
+                </div>
+                <a
+                  class="button button-secondary"
+                  href="#guia"
+                >
+                  Abrir guia →
+                </a>
+              </section>
+            </div>
+          </div>
+        </section>
+        <!-- Projetos: um quadro simples de tarefas, sem edição. -->
+        <section
+          class="product-view"
+          id="projetos"
+          data-view
+          aria-labelledby="page-title"
+          hidden
+        >
+          <div class="view-toolbar">
+            <p class="muted">
+              1 projeto ativo
+            </p>
+            <button
+              class="button button-primary"
+              type="button"
+            >
+              + Novo projeto
+            </button>
+          </div>
+          <article class="panel project-summary">
+            <img
+              src="assets/images/cg-titan-2024.jpg"
+              alt="Moto vinculada ao projeto"
+              width="1024"
+              height="576"
+            />
+            <div class="project-summary-body">
+              <span class="eyebrow">
+                MINHA CG · CG 160 TITAN
+              </span>
+              <h2>
+                Personalização da moto
+              </h2>
+              <p class="muted">
+                Organizar as referências e planejar os próximos detalhes.
+              </p>
+              <div class="project-metrics">
+                <span>
+                  Orçamento
+                  <strong>
+                    R$ 800
+                  </strong>
+                </span>
+                <span>
+                  Etapas
+                  <strong>
+                    1 de 3 concluída
+                  </strong>
+                </span>
+                <button
+                  class="text-button"
+                  type="button"
+                >
+                  Editar projeto
+                </button>
+              </div>
+              <progress
+                aria-label="Progresso do projeto"
+                value="1"
+                max="3"
+              >
+                1 de 3 etapas
+              </progress>
+            </div>
+          </article>
+          <div class="board-toolbar">
+            <h2>
+              Tarefas do projeto
+            </h2>
+            <button
+              class="button button-secondary"
+              type="button"
+            >
+              + Adicionar tarefa
+            </button>
+          </div>
+          <div class="task-board">
+            <section class="task-column">
+              <header>
+                <h3>
+                  Planejado
+                </h3>
+                <span class="badge">
+                  2
+                </span>
+              </header>
+              <article class="panel task-card">
+                <span class="badge">
+                  Registro
+                </span>
+                <h4>
+                  Fotografar antes e depois
+                </h4>
+                <p class="muted">
+                  Guardar as imagens de cada mudança.
+                </p>
+                <footer>
+                  Minha CG · Etapa 03
+                </footer>
+              </article>
+              <article class="panel task-card">
+                <span class="badge">
+                  Comunidade
+                </span>
+                <h4>
+                  Compartilhar o resultado
+                </h4>
+                <p class="muted">
+                  Publicar a evolução para outros motociclistas.
+                </p>
+                <footer>
+                  Minha CG · Etapa 03
+                </footer>
+              </article>
+            </section>
+            <section class="task-column current-column">
+              <header>
+                <h3>
+                  Em andamento
+                </h3>
+                <span class="badge">
+                  1
+                </span>
+              </header>
+              <article class="panel task-card">
+                <span class="badge">
+                  Orçamento
+                </span>
+                <h4>
+                  Comparar peças e materiais
+                </h4>
+                <p class="muted">
+                  Reunir opções e conferir o que cabe no orçamento.
+                </p>
+                <footer>
+                  Minha CG · Etapa 02
+                </footer>
+              </article>
+            </section>
+            <section class="task-column">
+              <header>
+                <h3>
+                  Concluído
+                </h3>
+                <span class="badge">
+                  1
+                </span>
+              </header>
+              <article class="panel task-card">
+                <span class="badge">
+                  Referências
+                </span>
+                <h4>
+                  Definir o estilo do projeto
+                </h4>
+                <p class="muted">
+                  Referências selecionadas e objetivo definido.
+                </p>
+                <footer>
+                  Minha CG · Etapa 01 ✓
+                </footer>
+              </article>
+            </section>
+          </div>
+        </section>
+        <section
+          class="community-panel"
+          id="comunidade"
+          aria-labelledby="page-title"
+          data-view
+          hidden
+        >
+          <section
+            class="community-feed"
+            aria-labelledby="feed-title"
+          >
+            <header class="feed-heading">
+              <div>
+                <h2 id="feed-title">
+                  Últimos relatos
+                </h2>
+                <p class="muted">
+                  Experiências, dúvidas e projetos de quem está na estrada.
+                </p>
+              </div>
+              <button
+                class="button button-primary"
+                id="create-post"
+                type="button"
+              >
+                + Criar postagem
+              </button>
             </header>
             <div
               class="posts"
               id="posts"
-            ></div>
+            >
+            </div>
           </section>
-        </div>
-        <footer class="app-footer">
-          <span>Garagem Digital</span>
-          <span>Guia · Garagem · Comunidade</span>
-        </footer>
+          <aside
+            class="panel community-context"
+            aria-label="Suas comunidades"
+          >
+            <h2>
+              Suas comunidades
+            </h2>
+            <button
+              class="community-model is-selected"
+              type="button"
+            >
+              <span class="avatar">
+                CG
+              </span>
+              <span>
+                <strong>
+                  Honda CG 160
+                </strong>
+                <small>
+                  Sua moto · Comunidade atual
+                </small>
+              </span>
+            </button>
+            <button
+              class="community-model"
+              type="button"
+            >
+              <span class="avatar">
+                NM
+              </span>
+              <span>
+                <strong>
+                  Yamaha NMax
+                </strong>
+                <small>
+                  Experiências e conversas
+                </small>
+              </span>
+            </button>
+            <div class="community-tip">
+              <h3>
+                Seu próximo relato
+              </h3>
+              <p class="muted">
+                Conte o modelo da moto, o que você fez e como foi a experiência.
+              </p>
+            </div>
+          </aside>
+        </section>
       </div>
       <noscript>
         <p class="panel-note">Ative o JavaScript para pesquisar modelos e carregar os resumos.</p>
@@ -339,19 +1080,75 @@
       role="status"
       hidden
     ></p>
-    <!-- Templates nativos: o JavaScript clona a estrutura e preenche textos. -->
-    <template id="guide-item-template">
-      <div class="guide-item">
-        <span
-          class="guide-icon"
-          data-icon="tool"
-        ></span>
-        <div>
-          <h3 data-field="title"></h3>
-          <p data-field="text"></p>
+    <dialog
+      id="post-dialog"
+      aria-labelledby="post-dialog-title"
+    >
+      <form
+        class="post-form"
+        id="post-form"
+      >
+        <div class="post-form-heading">
+          <button
+            class="icon-button post-close"
+            type="button"
+            data-close
+            aria-label="Fechar formulário"
+          >
+            ×
+          </button>
+          <h2 id="post-dialog-title">
+            Criar postagem
+          </h2>
+          <p class="muted">
+            Uma experiência sua pode ajudar quem está começando.
+          </p>
         </div>
-      </div>
-    </template>
+        <div>
+          <label for="post-title">
+            Título
+          </label>
+          <input
+            id="post-title"
+            name="title"
+            type="text"
+            placeholder="Sobre o que você quer conversar?"
+            maxlength="120"
+            autofocus
+            required
+          />
+        </div>
+        <div>
+          <label for="post-description">
+            Descrição
+          </label>
+          <textarea
+            id="post-description"
+            name="description"
+            rows="4"
+            placeholder="Conte sua experiência para a comunidade…"
+            maxlength="2000"
+            required
+          ></textarea>
+        </div>
+        <div class="post-form-actions">
+          <p
+            class="muted"
+            id="post-status"
+            role="status"
+          >
+            Seu relato pode ajudar outro motociclista.
+          </p>
+          <button
+            class="button button-primary"
+            type="submit"
+          >
+            Publicar postagem
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <!-- Templates nativos: o JavaScript clona a estrutura e preenche textos. -->
     <template id="post-template">
       <article class="post">
         <header class="post-meta">
@@ -359,7 +1156,10 @@
             class="avatar"
             data-field="initials"
           ></span>
-          <strong data-field="author"></strong>
+          <div class="post-author">
+            <strong data-field="author"></strong>
+            <span data-field="date"></span>
+          </div>
           <span
             class="badge"
             data-field="tag"
@@ -370,6 +1170,10 @@
           class="muted"
           data-field="preview"
         ></p>
+        <footer class="post-actions">
+          <button class="text-button" type="button">Responder</button>
+          <button class="text-button" type="button">Marcar como útil</button>
+        </footer>
       </article>
     </template>
   </body>

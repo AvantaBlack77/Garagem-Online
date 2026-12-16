@@ -4,6 +4,36 @@ export function initNavigation() {
   const backdrop = document.getElementById('menu-backdrop');
   const trigger = document.getElementById('open-menu');
   const mobile = matchMedia('(max-width: 800px)');
+  const pages = {
+    inicio: ['Visão geral', 'Sua moto, seus conteúdos e seus próximos passos.'],
+    guia: ['Guia do veículo', 'Vídeos e guias organizados para conhecer melhor sua moto.'],
+    garagem: ['Minha garagem', 'Os veículos e o histórico que você acompanha.'],
+    projetos: ['Projetos', 'Organize as ideias e acompanhe cada etapa.'],
+    comunidade: ['Comunidade', 'Compartilhe experiências e converse com outros motociclistas.'],
+  };
+
+  // O endereço seleciona qual painel fica visível, inclusive ao voltar no navegador.
+  function showView() {
+    const hash = location.hash.slice(1);
+    const view = Object.hasOwn(pages, hash) ? hash : 'inicio';
+    const [title, description] = pages[view];
+
+    document.querySelectorAll('[data-view]').forEach((panel) => {
+      panel.hidden = panel.id !== view;
+    });
+    sidebar.querySelectorAll('.nav-link[href]').forEach((link) => {
+      if (link.getAttribute('href') === '#' + view) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+    document.getElementById('page-title').textContent = title;
+    document.getElementById('current-page').textContent = '/ ' + title;
+    document.getElementById('page-description').textContent = description;
+    document.title = title + ' · Garagem Online';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
 
   function toggle(open, restoreFocus = false) {
     sidebar.classList.toggle('is-open', open);
@@ -39,13 +69,13 @@ export function initNavigation() {
     }
   });
   sidebar.querySelectorAll('a[href^="#"]').forEach((link) => {
-    link.addEventListener('click', () => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
       const wasOpen = sidebar.classList.contains('is-open');
       toggle(false);
-      sidebar.querySelectorAll('.nav-link').forEach((item) => {
-        if (item === link) item.setAttribute('aria-current', 'location');
-        else item.removeAttribute('aria-current');
-      });
+      // Atualiza antes de mover o foco, pois o painel de destino pode estar oculto.
+      location.hash = link.getAttribute('href');
+      showView();
       if (wasOpen) {
         const target = document.querySelector(link.getAttribute('href'));
         target.setAttribute('tabindex', '-1');
@@ -53,5 +83,9 @@ export function initNavigation() {
       }
     });
   });
+  window.addEventListener('hashchange', showView);
+  // Mantém o título visível quando a página é aberta direto em #comunidade.
+  window.addEventListener('load', showView, { once: true });
+  showView();
   toggle(false);
 }
