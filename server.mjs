@@ -3,6 +3,7 @@ import { mkdir, readFile, readdir, writeFile, rename } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { communities } from './assets/js/data/communities.js';
 
 const projectFolder = dirname(fileURLToPath(import.meta.url));
 const postsFolder = resolve(projectFolder, 'data/posts');
@@ -79,7 +80,7 @@ async function createPost(request, response) {
     reject(400, 'Selecione um tipo de postagem válido.');
   }
 
-  if (!['Honda CG 160', 'Yamaha NMax'].includes(community)) {
+  if (!communities.some((item) => item.name === community)) {
     sendJson(response, 400, { error: 'Selecione uma comunidade válida.' });
     return;
   }

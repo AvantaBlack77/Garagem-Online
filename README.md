@@ -22,7 +22,7 @@ O formulário envia tipo, comunidade, título e descrição para o servidor loca
 `data/posts/<id>.json` e aparece no início da comunidade. Ao atualizar a página ou reiniciar o
 servidor, as postagens são carregadas novamente desses arquivos.
 
-Os cinco arquivos `data/posts/exemplo-*.json` são postagens fictícias versionadas para a
+Os 25 arquivos `data/posts/exemplo-*.json` são postagens fictícias versionadas para a
 demonstração. O `.gitignore` abre uma exceção para esses exemplos; os JSONs gerados pelo
 formulário continuam apenas no computador.
 
@@ -129,8 +129,16 @@ O `home.html` contém os cinco painéis. O menu lateral alterna o painel visíve
   Cancelar fecha o formulário sem publicar. Curtir, comentar e marcar como útil gravam as
   interações no JSON da postagem e continuam disponíveis após atualizar a página.
 
+A lateral filtra as publicações por CG 160, Biz 125, Pop 110i, Bros 160, Factor 150 ou NMax.
+A opção inicial é sempre Todas as comunidades, sem guardar a seleção entre recarregamentos.
+As contagens vêm das postagens carregadas. O feed filtra primeiro e exibe até oito publicações
+por página, com Anterior, Próxima e números de página. Mudar o filtro volta à primeira página.
+Criar postagem preenche a comunidade selecionada; ao publicar, a lista e as contagens são
+atualizadas, voltando à primeira página para mostrar a nova publicação.
+
 Os estilos dos novos painéis ficam em `assets/css/pages/home.css`, reutilizando botões,
-painéis e campos compartilhados. Nenhuma biblioteca ou arquivo JavaScript foi adicionado.
+painéis e campos compartilhados. A lista em `assets/js/data/communities.js` é compartilhada
+pelo filtro, pelo formulário e pela validação do Node. Não há bibliotecas externas.
 
 A marca usa a imagem fornecida pelo projeto, com um recorte visual da moto
 em CSS. O arquivo original permanece intacto em `assets/images/garagem-online-logo.jpeg`.

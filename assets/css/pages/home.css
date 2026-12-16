@@ -638,7 +638,9 @@
   }
 
   .community-context {
-    display: none;
+    display: block;
+    position: static;
+    grid-row: 1;
   }
 
   .task-board,

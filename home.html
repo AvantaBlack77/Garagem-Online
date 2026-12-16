@@ -1014,59 +1014,33 @@
                 + Criar postagem
               </button>
             </header>
+            <p class="feed-status muted" id="feed-status" role="status"></p>
             <div
               class="posts"
               id="posts"
             >
             </div>
+            <p class="posts-empty panel" id="posts-empty" hidden>
+              Ainda não há relatos sobre este modelo. Use Criar postagem para publicar o primeiro.
+            </p>
+            <nav class="posts-pagination" id="posts-pagination" aria-label="Paginação das publicações" hidden>
+              <span class="muted" id="posts-page-status"></span>
+              <button class="button button-secondary" id="posts-previous" type="button">← Anterior</button>
+              <div class="posts-pages" id="posts-pages"></div>
+              <button class="button button-secondary" id="posts-next" type="button">Próxima →</button>
+            </nav>
           </section>
           <aside
             class="panel community-context"
-            aria-label="Suas comunidades"
+            aria-label="Comunidades"
           >
-            <h2>
-              Suas comunidades
-            </h2>
-            <button
-              class="community-model is-selected"
-              type="button"
-            >
-              <span class="avatar">
-                CG
-              </span>
-              <span>
-                <strong>
-                  Honda CG 160
-                </strong>
-                <small>
-                  Sua moto · Comunidade atual
-                </small>
-              </span>
-            </button>
-            <button
-              class="community-model"
-              type="button"
-            >
-              <span class="avatar">
-                NM
-              </span>
-              <span>
-                <strong>
-                  Yamaha NMax
-                </strong>
-                <small>
-                  Experiências e conversas
-                </small>
-              </span>
-            </button>
-            <div class="community-tip">
-              <h3>
-                Seu próximo relato
-              </h3>
-              <p class="muted">
-                Conte o modelo da moto, o que você fez e como foi a experiência.
-              </p>
-            </div>
+            <h2>Comunidades</h2>
+            <div
+              class="community-filters"
+              id="community-filters"
+              role="group"
+              aria-label="Filtrar por comunidade"
+            ></div>
           </aside>
         </section>
       </div>
@@ -1121,8 +1095,7 @@
               name="community"
               required
             >
-              <option value="Honda CG 160">Honda CG 160</option>
-              <option value="Yamaha NMax">Yamaha NMax</option>
+
             </select>
           </div>
         </div>
@@ -1176,6 +1149,15 @@
       </form>
     </dialog>
     <!-- Templates nativos: o JavaScript clona a estrutura e preenche textos. -->
+    <template id="community-filter-template">
+      <button class="community-model" type="button" aria-pressed="false">
+        <span class="avatar" data-field="initials"></span>
+        <span>
+          <strong data-field="name"></strong>
+          <small data-field="count"></small>
+        </span>
+      </button>
+    </template>
     <template id="post-template">
       <article class="post">
         <header class="post-meta">
