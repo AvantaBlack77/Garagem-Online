@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { communities } from './assets/js/data/communities.js';
+import { completePost } from './assets/js/core/posts.js';
 
 const projectFolder = dirname(fileURLToPath(import.meta.url));
 const postsFolder = resolve(projectFolder, 'data/posts');
@@ -33,27 +34,13 @@ async function readJson(request) {
   }
 }
 
-// Arquivos antigos continuam funcionando, mesmo sem os campos novos.
-function completePost(post) {
-  return {
-    ...post,
-    author: post.author || 'Usuario',
-    initials: post.initials || 'US',
-    tag: post.tag || 'Relato',
-    community: post.community || 'Honda CG 160',
-    likes: post.likes ?? 0,
-    useful: post.useful ?? 0,
-    comments: post.comments || [],
-  };
-}
-
-// Grava primeiro um temporário, evitando um JSON incompleto durante a leitura.
+// Gravação temporária para evitar a leitura de JSON incompleto.
 async function savePost(file, post) {
   await writeFile(file + '.tmp', JSON.stringify(post, null, 2) + '\n');
   await rename(file + '.tmp', file);
 }
 
-// GET: lê os arquivos JSON e devolve as postagens mais recentes primeiro.
+// Listagem por data, da mais recente para a mais antiga.
 async function listPosts(response) {
   const files = (await readdir(postsFolder)).filter((file) => file.endsWith('.json'));
   const posts = [];
@@ -67,7 +54,7 @@ async function listPosts(response) {
   sendJson(response, 200, posts);
 }
 
-// POST: recebe o formulário, valida os campos e grava um arquivo por postagem.
+// Validação e criação de postagens.
 async function createPost(request, response) {
   const data = await readJson(request);
 
@@ -112,7 +99,7 @@ async function createPost(request, response) {
   sendJson(response, 201, post);
 }
 
-// Cada interação altera o mesmo arquivo da postagem.
+// Curtidas, marcações e comentários no arquivo da postagem.
 async function updatePost(request, response, id, action) {
   const data = await readJson(request);
   const file = resolve(postsFolder, `${id}.json`);
@@ -125,14 +112,19 @@ async function updatePost(request, response, id, action) {
     if (!text || text.length > 1000) {
       reject(400, 'Preencha o comentário (até 1000 caracteres).');
     }
-    post.comments.push({ id: randomUUID(), author: 'Usuario', text, createdAt: new Date().toISOString() });
+    post.comments.push({
+      id: randomUUID(),
+      author: 'Usuario',
+      text,
+      createdAt: new Date().toISOString(),
+    });
   }
 
   await savePost(file, post);
   sendJson(response, action === 'comments' ? 201 : 200, post);
 }
 
-// O mesmo servidor entrega o HTML, o CSS e o JavaScript ao navegador.
+// Tipos de conteúdo dos arquivos estáticos.
 const contentTypes = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -145,10 +137,13 @@ const contentTypes = {
   '.ico': 'image/x-icon',
 };
 
+// Entrega de HTML, CSS e JS ao navegador.
 async function serveFile(pathname, response) {
   const path = pathname === '/' ? '/index.html' : pathname;
   const file = resolve(projectFolder, '.' + path);
-  const isPage = path === '/index.html' || path === '/home.html';
+  const isPage =
+    path === '/index.html' ||
+    /^\/pages\/(inicio|guia|garagem|projetos|comunidade)\.html$/.test(path);
   const isAsset = file.startsWith(resolve(projectFolder, 'assets') + sep);
 
   if (!isPage && !isAsset) {
@@ -168,7 +163,7 @@ async function serveFile(pathname, response) {
   }
 }
 
-// As atualizações são feitas uma por vez para não perder contadores ou comentários.
+// Fila de gravação para preservar interações simultâneas.
 let updateQueue = Promise.resolve();
 const server = createServer(async (request, response) => {
   try {
@@ -203,13 +198,17 @@ const server = createServer(async (request, response) => {
     const status = error.status || (error.code === 'ENOENT' ? 404 : 500);
     if (status === 500) console.error(error);
     sendJson(response, status, {
-      error: status === 500 ? 'Não foi possível salvar a postagem.'
-        : status === 404 ? 'Postagem não encontrada.' : error.message,
+      error:
+        status === 500
+          ? 'Não foi possível salvar a postagem.'
+          : status === 404
+            ? 'Postagem não encontrada.'
+            : error.message,
     });
   }
 });
 
 server.listen(port, '127.0.0.1', () => {
-  console.log(`Garagem Online: http://localhost:${port}/home.html#comunidade`);
+  console.log(`Garagem Online: http://localhost:${server.address().port}/pages/comunidade.html`);
   console.log(`Postagens salvas em: ${postsFolder}`);
 });

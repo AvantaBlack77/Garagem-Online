@@ -1,4 +1,4 @@
-/* Estilos compartilhados; os arquivos das páginas carregam seus componentes. */
+/* Estilos compartilhados */
 @import url('core/tokens.css');
 @import url('core/reset.css');
 @import url('components/buttons.css');

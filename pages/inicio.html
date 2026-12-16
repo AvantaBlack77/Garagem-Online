@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111214" />
+    <meta name="description" content="Sua moto, seus conteúdos e seus próximos passos." />
+    <title>Visão geral · Garagem Online</title>
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/pages/app.css" />
+    <link rel="stylesheet" href="../assets/css/pages/inicio.css" />
+    <script type="module" src="../assets/js/pages/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="menu-backdrop" id="menu-backdrop" hidden></div>
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+      <a class="brand" href="inicio.html" aria-label="Garagem Online — início">
+        <span class="brand-mark">
+          <img src="../assets/images/garagem-online-logo.jpeg" alt="" width="1600" height="1600" />
+        </span>
+        <span>
+          GARAGEM
+          <strong>
+            ONLINE
+            <span class="accent">.</span>
+          </strong>
+        </span>
+      </a>
+      <button class="icon-button close-menu" id="close-menu" type="button" aria-label="Fechar menu">
+        <span data-icon="close"></span>
+      </button>
+      <span class="nav-label">PAINEL</span>
+      <nav>
+        <a class="nav-link" href="inicio.html" aria-current="page">
+          <span data-icon="home"></span>
+          Visão geral
+        </a>
+        <a class="nav-link" href="guia.html">
+          <span data-icon="book"></span>
+          Guia do veículo
+        </a>
+        <a class="nav-link" href="garagem.html">
+          <span data-icon="garage"></span>
+          Minha garagem
+        </a>
+        <a class="nav-link" href="projetos.html">
+          <span data-icon="tool"></span>
+          Projetos
+        </a>
+        <a class="nav-link" href="comunidade.html">
+          <span data-icon="users"></span>
+          Comunidade
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-profile">
+          <span class="avatar">GO</span>
+          <div>
+            <strong>Sua garagem</strong>
+            <small>Motos e projetos</small>
+          </div>
+        </div>
+        <a class="sidebar-about" href="../index.html">
+          Página inicial
+          <span data-icon="arrow"></span>
+        </a>
+      </div>
+    </aside>
+    <main class="app-main" id="conteudo" tabindex="-1">
+      <header class="app-header">
+        <div class="header-path">
+          <button
+            class="icon-button"
+            id="open-menu"
+            type="button"
+            aria-label="Abrir menu"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <span data-icon="menu"></span>
+          </button>
+          <span>
+            Garagem Online
+            <span class="muted" id="current-page">/ Visão geral</span>
+          </span>
+        </div>
+      </header>
+      <div class="workspace">
+        <div class="page-heading">
+          <div>
+            <h1 id="page-title">Visão geral</h1>
+            <p class="muted" id="page-description">
+              Sua moto, seus conteúdos e seus próximos passos.
+            </p>
+          </div>
+        </div>
+        <!-- Visão geral -->
+        <section class="product-view" id="inicio" aria-labelledby="page-title">
+          <div class="overview-shortcuts">
+            <a class="panel overview-link" href="garagem.html">
+              <span data-icon="garage"></span>
+              <h2>Minha garagem</h2>
+              <p class="muted">Ficha do veículo e histórico de serviços.</p>
+              <span class="accent">Ver meus veículos →</span>
+            </a>
+            <a class="panel overview-link" href="guia.html">
+              <span data-icon="book"></span>
+              <h2>Guia do veículo</h2>
+              <p class="muted">3 módulos com vídeos e guias para explorar.</p>
+              <span class="accent">Explorar conteúdos →</span>
+            </a>
+            <a class="panel overview-link" href="projetos.html">
+              <span data-icon="tool"></span>
+              <h2>Projeto em andamento</h2>
+              <p class="muted">Personalização da moto · 1 de 3 etapas concluída.</p>
+              <span class="accent">Acompanhar projeto →</span>
+            </a>
+          </div>
+          <div class="product-columns">
+            <section class="panel">
+              <header class="panel-heading">
+                <h2>Continuar de onde parou</h2>
+              </header>
+              <div class="panel-body resume-content">
+                <span class="eyebrow">GUIA DO VEÍCULO · MÓDULO 01</span>
+                <h3>Conheça a CG 160 Titan</h3>
+                <p class="muted">
+                  A apresentação do modelo é o ponto de partida para explorar o guia.
+                </p>
+                <a class="button button-secondary" href="guia.html">Continuar no guia →</a>
+              </div>
+            </section>
+            <section class="panel">
+              <header class="panel-heading">
+                <h2>Próximos passos</h2>
+              </header>
+              <ul class="activity-list">
+                <li>
+                  <span class="step-number">01</span>
+                  <div>
+                    <strong>Organizar os comprovantes</strong>
+                    <p class="muted">Reunir os registros de serviços na garagem.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-number">02</span>
+                  <div>
+                    <strong>Comparar as referências do projeto</strong>
+                    <p class="muted">Escolher os próximos detalhes da personalização.</p>
+                  </div>
+                </li>
+              </ul>
+            </section>
+          </div>
+          <a class="community-shortcut" href="comunidade.html">
+            <span data-icon="users"></span>
+            <div>
+              <strong>Uma experiência para compartilhar?</strong>
+              <p class="muted">Veja os relatos e publique o seu na comunidade.</p>
+            </div>
+            <span class="accent">Abrir comunidade →</span>
+          </a>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

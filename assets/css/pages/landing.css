@@ -4,7 +4,7 @@
   background: #111214;
 }
 
-/* A navegação fica sobre a foto, sem criar uma faixa acima dela. */
+/* Navegação sobre a foto */
 .landing-header {
   position: absolute;
   inset: 0 0 auto;

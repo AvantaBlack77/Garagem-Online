@@ -1,30 +1,34 @@
 import { posts } from '../data/posts.js';
+import { requestJson } from '../core/api.js';
+import { completePost } from '../core/posts.js';
 import { communities } from '../data/communities.js';
 import { template, fill, notify, renderIcons } from '../core/ui.js';
 
 function formatDate(value) {
-  return value ? new Date(value).toLocaleString('pt-BR', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  }) : 'Data não informada';
+  return value
+    ? new Date(value).toLocaleString('pt-BR', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      })
+    : 'Data não informada';
 }
 
-// Os dados viram um cartão HTML. Os textos são preenchidos com textContent.
+// Cartão da postagem e suas interações.
 function createPostCard(post, interactive = false, onUpdate = () => {}) {
   const card = template('post-template');
   const comments = card.querySelector('.post-comments');
   const commentForm = card.querySelector('.comment-form');
   const commentList = card.querySelector('.comment-list');
   fill(card, {
-    author: post.author || 'Usuario',
+    author: post.author,
     title: post.title,
-    preview: post.description ?? post.preview,
-    initials: post.initials || 'US',
-    tag: post.tag || 'Relato',
-    community: post.community || 'Honda CG 160',
+    description: post.description,
+    initials: post.initials,
+    tag: post.tag,
+    community: post.community,
     date: formatDate(post.createdAt),
   });
   if (post.createdAt) card.querySelector('time').dateTime = post.createdAt;
@@ -32,27 +36,31 @@ function createPostCard(post, interactive = false, onUpdate = () => {}) {
 
   function refreshInteractions() {
     fill(card, {
-      likes: post.likes ?? 0,
-      useful: post.useful ?? 0,
-      commentCount: post.comments?.length ?? 0,
+      likes: post.likes,
+      useful: post.useful,
+      commentCount: post.comments.length,
     });
-    commentList.replaceChildren(...(post.comments || []).map((comment) => {
-      const item = template('comment-template');
-      fill(item, { author: comment.author, text: comment.text, date: formatDate(comment.createdAt) });
-      return item;
-    }));
+    commentList.replaceChildren(
+      ...post.comments.map((comment) => {
+        const item = template('comment-template');
+        fill(item, {
+          author: comment.author,
+          text: comment.text,
+          date: formatDate(comment.createdAt),
+        });
+        return item;
+      }),
+    );
   }
   refreshInteractions();
 
   async function sendInteraction(action, data = {}) {
-    const response = await fetch('/api/posts/' + encodeURIComponent(post.id) + '/' + action, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || 'Não foi possível salvar a interação.');
-    post = result;
+    post = completePost(
+      await requestJson('/api/posts/' + encodeURIComponent(post.id) + '/' + action, {
+        method: 'POST',
+        data,
+      }),
+    );
     onUpdate(post);
     refreshInteractions();
   }
@@ -111,8 +119,8 @@ export async function initCommunity() {
   const previous = document.getElementById('posts-previous');
   const next = document.getElementById('posts-next');
   const pageSize = 8;
-  let allPosts = [...posts];
-  let selectedCommunity = ''; // Cada abertura começa sem filtro.
+  let allPosts = posts.map(completePost);
+  let selectedCommunity = '';
   let page = 1;
   let interactive = false;
 
@@ -136,19 +144,23 @@ export async function initCommunity() {
   });
 
   function updateCachedPost(updated) {
-    allPosts = allPosts.map((post) => post.id === updated.id ? updated : post);
+    allPosts = allPosts.map((post) => (post.id === updated.id ? updated : post));
   }
 
-  // Primeiro filtra os dados; depois recorta os oito itens da página atual.
+  function belongsToCommunity(post, name) {
+    return !name || post.community === name;
+  }
+
+  // Filtro por comunidade antes da paginação.
   function renderFeed() {
-    const filtered = allPosts.filter((post) =>
-      !selectedCommunity || (post.community || 'Honda CG 160') === selectedCommunity,
-    );
+    const filtered = allPosts.filter((post) => belongsToCommunity(post, selectedCommunity));
     const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
     page = Math.min(page, totalPages);
     const start = (page - 1) * pageSize;
     const visible = filtered.slice(start, start + pageSize);
-    list.replaceChildren(...visible.map((post) => createPostCard(post, interactive, updateCachedPost)));
+    list.replaceChildren(
+      ...visible.map((post) => createPostCard(post, interactive, updateCachedPost)),
+    );
     document.getElementById('feed-title').textContent = selectedCommunity || 'Últimos relatos';
     document.getElementById('feed-status').textContent = filtered.length
       ? `Mostrando ${start + 1}–${start + visible.length} de ${filtered.length} publicações`
@@ -157,7 +169,7 @@ export async function initCommunity() {
 
     filters.querySelectorAll('button').forEach((filter) => {
       const name = filter.dataset.community;
-      const count = allPosts.filter((post) => !name || (post.community || 'Honda CG 160') === name).length;
+      const count = allPosts.filter((post) => belongsToCommunity(post, name)).length;
       filter.classList.toggle('is-selected', name === selectedCommunity);
       filter.setAttribute('aria-pressed', String(name === selectedCommunity));
       fill(filter, { count: `${count} ${count === 1 ? 'publicação' : 'publicações'}` });
@@ -194,13 +206,11 @@ export async function initCommunity() {
     dialog.showModal();
   });
 
-  // Exemplos continuam visíveis quando o site é aberto no GitHub Pages.
+  // Exemplos para a versão estática, sem o servidor Node.
   renderFeed();
 
   try {
-    const response = await fetch('/api/posts');
-    if (!response.ok) throw new Error('API indisponível');
-    allPosts = await response.json();
+    allPosts = (await requestJson('/api/posts')).map(completePost);
     interactive = true;
     renderFeed();
   } catch {
@@ -222,14 +232,7 @@ export async function initCommunity() {
     };
 
     try {
-      // O navegador envia JSON; o Node grava o arquivo e devolve a postagem criada.
-      const response = await fetch('/api/posts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(post),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error);
+      const result = completePost(await requestJson('/api/posts', { method: 'POST', data: post }));
 
       allPosts.unshift(result);
       if (selectedCommunity) selectedCommunity = result.community;

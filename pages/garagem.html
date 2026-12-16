@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111214" />
+    <meta name="description" content="Os veículos e o histórico que você acompanha." />
+    <title>Minha garagem · Garagem Online</title>
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/pages/app.css" />
+    <link rel="stylesheet" href="../assets/css/components/garage.css" />
+    <script type="module" src="../assets/js/pages/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="menu-backdrop" id="menu-backdrop" hidden></div>
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+      <a class="brand" href="inicio.html" aria-label="Garagem Online — início">
+        <span class="brand-mark">
+          <img src="../assets/images/garagem-online-logo.jpeg" alt="" width="1600" height="1600" />
+        </span>
+        <span>
+          GARAGEM
+          <strong>
+            ONLINE
+            <span class="accent">.</span>
+          </strong>
+        </span>
+      </a>
+      <button class="icon-button close-menu" id="close-menu" type="button" aria-label="Fechar menu">
+        <span data-icon="close"></span>
+      </button>
+      <span class="nav-label">PAINEL</span>
+      <nav>
+        <a class="nav-link" href="inicio.html">
+          <span data-icon="home"></span>
+          Visão geral
+        </a>
+        <a class="nav-link" href="guia.html">
+          <span data-icon="book"></span>
+          Guia do veículo
+        </a>
+        <a class="nav-link" href="garagem.html" aria-current="page">
+          <span data-icon="garage"></span>
+          Minha garagem
+        </a>
+        <a class="nav-link" href="projetos.html">
+          <span data-icon="tool"></span>
+          Projetos
+        </a>
+        <a class="nav-link" href="comunidade.html">
+          <span data-icon="users"></span>
+          Comunidade
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-profile">
+          <span class="avatar">GO</span>
+          <div>
+            <strong>Sua garagem</strong>
+            <small>Motos e projetos</small>
+          </div>
+        </div>
+        <a class="sidebar-about" href="../index.html">
+          Página inicial
+          <span data-icon="arrow"></span>
+        </a>
+      </div>
+    </aside>
+    <main class="app-main" id="conteudo" tabindex="-1">
+      <header class="app-header">
+        <div class="header-path">
+          <button
+            class="icon-button"
+            id="open-menu"
+            type="button"
+            aria-label="Abrir menu"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <span data-icon="menu"></span>
+          </button>
+          <span>
+            Garagem Online
+            <span class="muted" id="current-page">/ Minha garagem</span>
+          </span>
+        </div>
+      </header>
+      <div class="workspace">
+        <div class="page-heading">
+          <div>
+            <h1 id="page-title">Minha garagem</h1>
+            <p class="muted" id="page-description">Os veículos e o histórico que você acompanha.</p>
+          </div>
+        </div>
+        <!-- Minha garagem -->
+        <section class="product-view" id="garagem" aria-labelledby="page-title">
+          <div class="view-toolbar">
+            <p class="muted">2 veículos na sua garagem</p>
+            <button class="button button-primary" type="button">+ Adicionar veículo</button>
+          </div>
+          <div class="garage-layout">
+            <aside class="panel vehicle-list" aria-label="Meus veículos">
+              <header class="panel-heading">
+                <h2>Meus veículos</h2>
+              </header>
+              <button class="vehicle-choice is-selected" type="button" aria-pressed="true">
+                <img src="../assets/images/cg-titan-2024.jpg" alt="" width="80" height="64" />
+                <span>
+                  <strong>Minha CG</strong>
+                  <small>CG 160 Titan · 2024</small>
+                  <span class="accent">Selecionado</span>
+                </span>
+              </button>
+              <button class="vehicle-choice" type="button" aria-pressed="false">
+                <img src="../assets/images/nmax-connected.jpg" alt="" width="80" height="64" />
+                <span>
+                  <strong>Fim de semana</strong>
+                  <small>NMax Connected · 2026</small>
+                </span>
+              </button>
+            </aside>
+            <div class="vehicle-detail">
+              <article class="panel vehicle-profile">
+                <img
+                  class="vehicle-main-photo"
+                  src="../assets/images/cg-titan-2024.jpg"
+                  alt="Honda CG 160 Titan"
+                  width="1024"
+                  height="576"
+                />
+                <div class="vehicle-profile-info">
+                  <span class="eyebrow">MINHA CG · VEÍCULO PRINCIPAL</span>
+                  <h2>Honda CG 160 Titan</h2>
+                  <p class="muted">Sua companheira do dia a dia.</p>
+                  <dl class="vehicle-facts">
+                    <div>
+                      <dt>Ano</dt>
+                      <dd>2024</dd>
+                    </div>
+                    <div>
+                      <dt>Quilometragem</dt>
+                      <dd>8.240 km</dd>
+                    </div>
+                    <div>
+                      <dt>Uso</dt>
+                      <dd>Dia a dia</dd>
+                    </div>
+                  </dl>
+                  <div class="inline-actions">
+                    <button class="button button-secondary" type="button">Editar veículo</button>
+                    <button class="text-button" type="button">Atualizar km</button>
+                  </div>
+                </div>
+              </article>
+              <section class="panel service-history">
+                <header class="panel-heading">
+                  <h2>Histórico de serviços</h2>
+                  <button class="button button-secondary" type="button">+ Registrar serviço</button>
+                </header>
+                <div class="table-scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Data</th>
+                        <th>Serviço</th>
+                        <th>Quilometragem</th>
+                        <th>Local</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>02 dez. 2026</td>
+                        <td>
+                          <strong>Revisão geral</strong>
+                          <small>Comprovante anexado</small>
+                        </td>
+                        <td>7.800 km</td>
+                        <td>Oficina do bairro</td>
+                      </tr>
+                      <tr>
+                        <td>18 out. 2026</td>
+                        <td>
+                          <strong>Troca de óleo</strong>
+                          <small>Registro do proprietário</small>
+                        </td>
+                        <td>6.200 km</td>
+                        <td>Oficina do bairro</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="panel next-care">
+                <div>
+                  <span class="eyebrow">PRÓXIMO CUIDADO</span>
+                  <h3>Conferir o plano de manutenção</h3>
+                  <p class="muted">Veja no manual quais serviços acompanham a próxima revisão.</p>
+                </div>
+                <a class="button button-secondary" href="guia.html">Abrir guia →</a>
+              </section>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

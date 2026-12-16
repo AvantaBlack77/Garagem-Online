@@ -1,4 +1,4 @@
-/* Apenas um marcador visual; a troca de fotos não tem controles na interface. */
+/* Indicador da foto atual */
 .gallery {
   position: absolute;
   bottom: 30px;

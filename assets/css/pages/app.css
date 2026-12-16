@@ -1,0 +1,79 @@
+@import url('../components/navigation.css');
+
+.app-main {
+  margin-left: var(--sidebar-width);
+  min-width: 0;
+}
+
+.workspace {
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 30px 32px 0;
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.page-heading h1 {
+  font-size: 34px;
+  letter-spacing: -0.8px;
+  margin: 5px 0 6px;
+}
+
+.page-heading p.muted {
+  font-size: 15px;
+}
+
+.product-view {
+  margin-top: 28px;
+}
+
+.step-number {
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.view-toolbar,
+.context-label,
+.inline-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.view-toolbar {
+  margin-bottom: 22px;
+}
+
+.context-label,
+.inline-actions {
+  justify-content: flex-start;
+}
+
+.context-label .icon {
+  color: var(--accent);
+}
+
+@media (max-width: 800px) {
+  .app-main {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 650px) {
+  .workspace {
+    padding: 24px 16px 0;
+  }
+
+  .page-heading h1 {
+    font-size: 28px;
+  }
+}

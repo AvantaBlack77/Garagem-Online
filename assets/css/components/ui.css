@@ -57,7 +57,7 @@
   background: #050505;
 }
 
-/* Recorte visual da moto: a imagem original permanece intacta. */
+/* Recorte da marca */
 .brand-mark img {
   position: absolute;
   top: 51%;

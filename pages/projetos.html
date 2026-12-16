@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111214" />
+    <meta name="description" content="Organize as ideias e acompanhe cada etapa." />
+    <title>Projetos · Garagem Online</title>
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/pages/app.css" />
+    <link rel="stylesheet" href="../assets/css/components/projects.css" />
+    <script type="module" src="../assets/js/pages/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="menu-backdrop" id="menu-backdrop" hidden></div>
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+      <a class="brand" href="inicio.html" aria-label="Garagem Online — início">
+        <span class="brand-mark">
+          <img src="../assets/images/garagem-online-logo.jpeg" alt="" width="1600" height="1600" />
+        </span>
+        <span>
+          GARAGEM
+          <strong>
+            ONLINE
+            <span class="accent">.</span>
+          </strong>
+        </span>
+      </a>
+      <button class="icon-button close-menu" id="close-menu" type="button" aria-label="Fechar menu">
+        <span data-icon="close"></span>
+      </button>
+      <span class="nav-label">PAINEL</span>
+      <nav>
+        <a class="nav-link" href="inicio.html">
+          <span data-icon="home"></span>
+          Visão geral
+        </a>
+        <a class="nav-link" href="guia.html">
+          <span data-icon="book"></span>
+          Guia do veículo
+        </a>
+        <a class="nav-link" href="garagem.html">
+          <span data-icon="garage"></span>
+          Minha garagem
+        </a>
+        <a class="nav-link" href="projetos.html" aria-current="page">
+          <span data-icon="tool"></span>
+          Projetos
+        </a>
+        <a class="nav-link" href="comunidade.html">
+          <span data-icon="users"></span>
+          Comunidade
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-profile">
+          <span class="avatar">GO</span>
+          <div>
+            <strong>Sua garagem</strong>
+            <small>Motos e projetos</small>
+          </div>
+        </div>
+        <a class="sidebar-about" href="../index.html">
+          Página inicial
+          <span data-icon="arrow"></span>
+        </a>
+      </div>
+    </aside>
+    <main class="app-main" id="conteudo" tabindex="-1">
+      <header class="app-header">
+        <div class="header-path">
+          <button
+            class="icon-button"
+            id="open-menu"
+            type="button"
+            aria-label="Abrir menu"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <span data-icon="menu"></span>
+          </button>
+          <span>
+            Garagem Online
+            <span class="muted" id="current-page">/ Projetos</span>
+          </span>
+        </div>
+      </header>
+      <div class="workspace">
+        <div class="page-heading">
+          <div>
+            <h1 id="page-title">Projetos</h1>
+            <p class="muted" id="page-description">Organize as ideias e acompanhe cada etapa.</p>
+          </div>
+        </div>
+        <!-- Projetos -->
+        <section class="product-view" id="projetos" aria-labelledby="page-title">
+          <div class="view-toolbar">
+            <p class="muted">1 projeto ativo</p>
+            <button class="button button-primary" type="button">+ Novo projeto</button>
+          </div>
+          <article class="panel project-summary">
+            <img
+              src="../assets/images/cg-titan-2024.jpg"
+              alt="Moto vinculada ao projeto"
+              width="1024"
+              height="576"
+            />
+            <div class="project-summary-body">
+              <span class="eyebrow">MINHA CG · CG 160 TITAN</span>
+              <h2>Personalização da moto</h2>
+              <p class="muted">Organizar as referências e planejar os próximos detalhes.</p>
+              <div class="project-metrics">
+                <span>
+                  Orçamento
+                  <strong>R$ 800</strong>
+                </span>
+                <span>
+                  Etapas
+                  <strong>1 de 3 concluída</strong>
+                </span>
+                <button class="text-button" type="button">Editar projeto</button>
+              </div>
+              <progress aria-label="Progresso do projeto" value="1" max="3">1 de 3 etapas</progress>
+            </div>
+          </article>
+          <div class="board-toolbar">
+            <h2>Tarefas do projeto</h2>
+            <button class="button button-secondary" type="button">+ Adicionar tarefa</button>
+          </div>
+          <div class="task-board">
+            <section class="task-column">
+              <header>
+                <h3>Planejado</h3>
+                <span class="badge">2</span>
+              </header>
+              <article class="panel task-card">
+                <span class="badge">Registro</span>
+                <h4>Fotografar antes e depois</h4>
+                <p class="muted">Guardar as imagens de cada mudança.</p>
+                <footer>Minha CG · Etapa 03</footer>
+              </article>
+              <article class="panel task-card">
+                <span class="badge">Comunidade</span>
+                <h4>Compartilhar o resultado</h4>
+                <p class="muted">Publicar a evolução para outros motociclistas.</p>
+                <footer>Minha CG · Etapa 03</footer>
+              </article>
+            </section>
+            <section class="task-column current-column">
+              <header>
+                <h3>Em andamento</h3>
+                <span class="badge">1</span>
+              </header>
+              <article class="panel task-card">
+                <span class="badge">Orçamento</span>
+                <h4>Comparar peças e materiais</h4>
+                <p class="muted">Reunir opções e conferir o que cabe no orçamento.</p>
+                <footer>Minha CG · Etapa 02</footer>
+              </article>
+            </section>
+            <section class="task-column">
+              <header>
+                <h3>Concluído</h3>
+                <span class="badge">1</span>
+              </header>
+              <article class="panel task-card">
+                <span class="badge">Referências</span>
+                <h4>Definir o estilo do projeto</h4>
+                <p class="muted">Referências selecionadas e objetivo definido.</p>
+                <footer>Minha CG · Etapa 01 ✓</footer>
+              </article>
+            </section>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

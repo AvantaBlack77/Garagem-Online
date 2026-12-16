@@ -1,8 +1,7 @@
-/* Botões, painéis e formulários usados em ambas as páginas. */
+/* Botões e controles */
 .button,
 .icon-button,
-.text-button,
-.like-button {
+.text-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -46,8 +45,7 @@
   background: var(--surface-alt);
 }
 
-.text-button,
-.like-button {
+.text-button {
   padding: 6px 0;
   background: none;
   color: var(--muted);
@@ -58,16 +56,7 @@
   color: var(--text);
 }
 
-.text-button .icon,
-.like-button .icon {
+.text-button .icon {
   width: 16px;
   height: 16px;
-}
-
-.like-button[aria-pressed='true'] {
-  color: var(--accent);
-}
-
-.like-button[aria-pressed='true'] .icon {
-  fill: var(--accent);
 }

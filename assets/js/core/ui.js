@@ -1,4 +1,3 @@
-// Pequenas funções reutilizáveis. Os componentes usam HTML e eventos nativos.
 const iconsUrl = new URL('../../images/icons.svg', import.meta.url).href;
 
 export function renderIcons(root = document) {
@@ -51,31 +50,6 @@ export function initDialogs() {
           event.clientY > box.bottom)
       )
         dialog.close();
-    });
-  });
-}
-
-export function initTabs(container, onChange) {
-  const buttons = [...container.querySelectorAll('[role="tab"]')];
-  buttons.forEach((button, index) => {
-    button.addEventListener('click', () => {
-      buttons.forEach((tab) => {
-        tab.setAttribute('aria-selected', String(tab === button));
-        tab.tabIndex = tab === button ? 0 : -1;
-      });
-      onChange(button.dataset.tab, button.id);
-    });
-    button.addEventListener('keydown', (event) => {
-      let next;
-      if (event.key === 'ArrowRight') next = (index + 1) % buttons.length;
-      if (event.key === 'ArrowLeft') next = (index - 1 + buttons.length) % buttons.length;
-      if (event.key === 'Home') next = 0;
-      if (event.key === 'End') next = buttons.length - 1;
-      if (next !== undefined) {
-        event.preventDefault();
-        buttons[next].click();
-        buttons[next].focus();
-      }
     });
   });
 }

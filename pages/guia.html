@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111214" />
+    <meta name="description" content="Vídeos e guias organizados para conhecer melhor sua moto." />
+    <title>Guia do veículo · Garagem Online</title>
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/pages/app.css" />
+    <link rel="stylesheet" href="../assets/css/components/guide.css" />
+    <script type="module" src="../assets/js/pages/guia.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="menu-backdrop" id="menu-backdrop" hidden></div>
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+      <a class="brand" href="inicio.html" aria-label="Garagem Online — início">
+        <span class="brand-mark">
+          <img src="../assets/images/garagem-online-logo.jpeg" alt="" width="1600" height="1600" />
+        </span>
+        <span>
+          GARAGEM
+          <strong>
+            ONLINE
+            <span class="accent">.</span>
+          </strong>
+        </span>
+      </a>
+      <button class="icon-button close-menu" id="close-menu" type="button" aria-label="Fechar menu">
+        <span data-icon="close"></span>
+      </button>
+      <span class="nav-label">PAINEL</span>
+      <nav>
+        <a class="nav-link" href="inicio.html">
+          <span data-icon="home"></span>
+          Visão geral
+        </a>
+        <a class="nav-link" href="guia.html" aria-current="page">
+          <span data-icon="book"></span>
+          Guia do veículo
+        </a>
+        <a class="nav-link" href="garagem.html">
+          <span data-icon="garage"></span>
+          Minha garagem
+        </a>
+        <a class="nav-link" href="projetos.html">
+          <span data-icon="tool"></span>
+          Projetos
+        </a>
+        <a class="nav-link" href="comunidade.html">
+          <span data-icon="users"></span>
+          Comunidade
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-profile">
+          <span class="avatar">GO</span>
+          <div>
+            <strong>Sua garagem</strong>
+            <small>Motos e projetos</small>
+          </div>
+        </div>
+        <a class="sidebar-about" href="../index.html">
+          Página inicial
+          <span data-icon="arrow"></span>
+        </a>
+      </div>
+    </aside>
+    <main class="app-main" id="conteudo" tabindex="-1">
+      <header class="app-header">
+        <div class="header-path">
+          <button
+            class="icon-button"
+            id="open-menu"
+            type="button"
+            aria-label="Abrir menu"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <span data-icon="menu"></span>
+          </button>
+          <span>
+            Garagem Online
+            <span class="muted" id="current-page">/ Guia do veículo</span>
+          </span>
+        </div>
+      </header>
+      <div class="workspace">
+        <div class="page-heading">
+          <div>
+            <h1 id="page-title">Guia do veículo</h1>
+            <p class="muted" id="page-description">
+              Vídeos e guias organizados para conhecer melhor sua moto.
+            </p>
+          </div>
+        </div>
+        <!-- Guia do veículo -->
+        <section class="product-view" id="guia" aria-labelledby="page-title">
+          <div class="view-toolbar">
+            <div class="context-label">
+              <span data-icon="book"></span>
+              <strong>Honda CG 160 Titan</strong>
+              <span class="muted">2024 · Guia do proprietário</span>
+            </div>
+            <button class="button button-secondary" type="button">Trocar veículo</button>
+          </div>
+          <div class="learning-layout">
+            <article class="lesson-view">
+              <details class="lesson-video">
+                <summary aria-label="Reproduzir vídeo da aula">
+                  <img
+                    src="../assets/images/cg-titan-2024.jpg"
+                    alt="Honda CG 160 Titan — capa da aula"
+                    width="1024"
+                    height="576"
+                  />
+                  <span class="video-play" aria-hidden="true">▶</span>
+                  <span class="video-caption">CONHEÇA A CG 160 TITAN</span>
+                </summary>
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/WK7afMqcOVk"
+                  title="Apresentação da CG 160 Titan — Honda Motos Brasil"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </details>
+              <div class="lesson-toolbar">
+                <span class="eyebrow">MÓDULO 01 · AULA 01</span>
+                <span class="badge">Vídeo</span>
+              </div>
+              <h2>Conheça a CG 160 Titan</h2>
+              <p class="muted">
+                Uma apresentação do modelo para começar sua trilha. Vídeo do canal Honda Motos
+                Brasil.
+              </p>
+              <div class="lesson-actions">
+                <button class="button button-secondary" type="button">Marcar como concluída</button>
+                <button class="button button-primary" type="button">Próxima aula →</button>
+              </div>
+              <section class="lesson-notes">
+                <h3>Sobre esta aula</h3>
+                <p>
+                  Conheça a proposta da moto e os detalhes apresentados pela fabricante. Na
+                  sequência, veja como encontrar o manual do ano e da versão do seu veículo.
+                </p>
+                <a
+                  class="text-button"
+                  href="https://www.youtube.com/watch?v=WK7afMqcOVk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Assistir no canal original ↗
+                </a>
+              </section>
+            </article>
+            <aside class="panel lesson-sidebar" aria-label="Conteúdo do guia">
+              <header class="panel-heading">
+                <div>
+                  <h2>Conteúdo do guia</h2>
+                  <p class="muted">3 módulos · 6 aulas</p>
+                </div>
+              </header>
+              <div class="lesson-search">
+                <label class="sr-only" for="lesson-search">Pesquisar conteúdos</label>
+                <input id="lesson-search" type="search" placeholder="Pesquisar uma aula…" />
+                <p id="lesson-status" role="status"></p>
+              </div>
+              <div id="course-modules">
+                <details class="course-module" open>
+                  <summary>
+                    <span class="step-number">01</span>
+                    <span>
+                      <strong>Conhecendo sua moto</strong>
+                      <small>2 aulas</small>
+                    </span>
+                  </summary>
+                  <button
+                    class="lesson lesson-selected"
+                    type="button"
+                    data-lesson
+                    aria-current="true"
+                  >
+                    <span class="lesson-symbol">▶</span>
+                    <span>
+                      <strong>Conheça a CG 160 Titan</strong>
+                      <small>Vídeo · Você está aqui</small>
+                    </span>
+                  </button>
+                  <button class="lesson" type="button" data-lesson>
+                    <span class="lesson-symbol">02</span>
+                    <span>
+                      <strong>O manual do proprietário</strong>
+                      <small>Guia de leitura</small>
+                    </span>
+                  </button>
+                </details>
+                <details class="course-module" open>
+                  <summary>
+                    <span class="step-number">02</span>
+                    <span>
+                      <strong>Cuidados da rotina</strong>
+                      <small>2 aulas</small>
+                    </span>
+                  </summary>
+                  <button class="lesson" type="button" data-lesson>
+                    <span class="lesson-symbol">03</span>
+                    <span>
+                      <strong>Plano de manutenção</strong>
+                      <small>Vídeo</small>
+                    </span>
+                  </button>
+                  <button class="lesson" type="button" data-lesson>
+                    <span class="lesson-symbol">04</span>
+                    <span>
+                      <strong>Histórico de serviços</strong>
+                      <small>Guia de organização</small>
+                    </span>
+                  </button>
+                </details>
+                <details class="course-module">
+                  <summary>
+                    <span class="step-number">03</span>
+                    <span>
+                      <strong>Seu próximo projeto</strong>
+                      <small>2 aulas</small>
+                    </span>
+                  </summary>
+                  <button class="lesson" type="button" data-lesson>
+                    <span class="lesson-symbol">05</span>
+                    <span>
+                      <strong>Referências de personalização</strong>
+                      <small>Vídeo</small>
+                    </span>
+                  </button>
+                  <button class="lesson" type="button" data-lesson>
+                    <span class="lesson-symbol">06</span>
+                    <span>
+                      <strong>Planejar um projeto</strong>
+                      <small>Guia de planejamento</small>
+                    </span>
+                  </button>
+                </details>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,46 +1,137 @@
-.project-body {
+.board-toolbar {
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding: 20px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
-.project-body img {
-  width: 100px;
-  height: 104px;
-  border-radius: 6px;
-  flex-shrink: 0;
+.project-summary {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: center;
 }
 
-.project-body > div {
+.project-summary > img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.project-summary-body {
+  flex: 1;
+  padding: 24px;
   min-width: 0;
 }
 
-.project-body .eyebrow {
-  font-size: 9px;
+.project-summary h2 {
+  margin: 8px 0;
+  font-size: 24px;
 }
 
-.project-body h3 {
+.project-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin: 18px 0 14px;
+  font-size: 13px;
+}
+
+.project-metrics strong {
+  margin-left: 8px;
+}
+
+.project-metrics button {
+  margin-left: auto;
+}
+
+.project-summary progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  accent-color: var(--accent);
+}
+
+.board-toolbar {
+  margin: 28px 0 20px;
+}
+
+.board-toolbar h2 {
+  font-size: 20px;
+}
+
+.task-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.task-column {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #151619;
+}
+
+.task-column > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.task-column h3 {
   font-size: 14px;
-  margin: 5px 0;
 }
 
-.project-body p {
-  font-size: 11px;
+.current-column > header {
+  color: var(--accent);
 }
 
-@media (max-width: 400px) {
-  .project-body img {
-    height: 98px;
+.task-card {
+  padding: 20px;
+}
+
+.task-card + .task-card {
+  margin-top: 14px;
+}
+
+.task-card h4 {
+  margin: 14px 0 8px;
+  font-size: 15px;
+}
+
+.task-card p,
+.task-card footer {
+  font-size: 12px;
+}
+
+.task-card footer {
+  color: var(--muted);
+  margin-top: 22px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .task-board {
+    gap: 12px;
   }
 }
 
-@media (max-width: 1050px) {
-  .project-body {
-    align-items: flex-start;
+@media (max-width: 650px) {
+  .task-board {
+    grid-template-columns: 1fr;
   }
 
-  .project-body img {
-    width: 76px;
+  .project-summary {
+    display: block;
+  }
+
+  .project-summary > img {
+    width: 100%;
+    height: 160px;
   }
 }

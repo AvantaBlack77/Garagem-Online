@@ -1,0 +1,104 @@
+.overview-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.overview-link {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+  transition: border-color 0.2s;
+}
+
+.overview-link:hover {
+  border-color: var(--accent);
+}
+
+.overview-link > [data-icon] {
+  color: var(--accent);
+}
+
+.overview-link h2,
+.resume-content h3 {
+  font-size: 20px;
+}
+
+.overview-link > .accent {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.product-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.resume-content {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+
+.activity-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 22px;
+}
+
+.activity-list li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 20px 0;
+}
+
+.activity-list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.activity-list p {
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+.community-shortcut {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px 0;
+  margin-top: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.community-shortcut > .accent {
+  margin-left: auto;
+}
+
+.community-shortcut p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .overview-shortcuts {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 650px) {
+  .overview-shortcuts,
+  .product-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .community-shortcut {
+    flex-wrap: wrap;
+  }
+
+  .community-shortcut > .accent {
+    margin-left: 0;
+  }
+}

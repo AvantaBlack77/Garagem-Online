@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111214" />
+    <meta
+      name="description"
+      content="Compartilhe experiências e converse com outros motociclistas."
+    />
+    <title>Comunidade · Garagem Online</title>
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/pages/app.css" />
+    <link rel="stylesheet" href="../assets/css/components/community.css" />
+    <script type="module" src="../assets/js/pages/comunidade.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="menu-backdrop" id="menu-backdrop" hidden></div>
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+      <a class="brand" href="inicio.html" aria-label="Garagem Online — início">
+        <span class="brand-mark">
+          <img src="../assets/images/garagem-online-logo.jpeg" alt="" width="1600" height="1600" />
+        </span>
+        <span>
+          GARAGEM
+          <strong>
+            ONLINE
+            <span class="accent">.</span>
+          </strong>
+        </span>
+      </a>
+      <button class="icon-button close-menu" id="close-menu" type="button" aria-label="Fechar menu">
+        <span data-icon="close"></span>
+      </button>
+      <span class="nav-label">PAINEL</span>
+      <nav>
+        <a class="nav-link" href="inicio.html">
+          <span data-icon="home"></span>
+          Visão geral
+        </a>
+        <a class="nav-link" href="guia.html">
+          <span data-icon="book"></span>
+          Guia do veículo
+        </a>
+        <a class="nav-link" href="garagem.html">
+          <span data-icon="garage"></span>
+          Minha garagem
+        </a>
+        <a class="nav-link" href="projetos.html">
+          <span data-icon="tool"></span>
+          Projetos
+        </a>
+        <a class="nav-link" href="comunidade.html" aria-current="page">
+          <span data-icon="users"></span>
+          Comunidade
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-profile">
+          <span class="avatar">GO</span>
+          <div>
+            <strong>Sua garagem</strong>
+            <small>Motos e projetos</small>
+          </div>
+        </div>
+        <a class="sidebar-about" href="../index.html">
+          Página inicial
+          <span data-icon="arrow"></span>
+        </a>
+      </div>
+    </aside>
+    <main class="app-main" id="conteudo" tabindex="-1">
+      <header class="app-header">
+        <div class="header-path">
+          <button
+            class="icon-button"
+            id="open-menu"
+            type="button"
+            aria-label="Abrir menu"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <span data-icon="menu"></span>
+          </button>
+          <span>
+            Garagem Online
+            <span class="muted" id="current-page">/ Comunidade</span>
+          </span>
+        </div>
+      </header>
+      <div class="workspace">
+        <div class="page-heading">
+          <div>
+            <h1 id="page-title">Comunidade</h1>
+            <p class="muted" id="page-description">
+              Compartilhe experiências e converse com outros motociclistas.
+            </p>
+          </div>
+        </div>
+        <!-- Comunidade -->
+        <section class="community-panel" id="comunidade" aria-labelledby="page-title">
+          <section class="community-feed" aria-labelledby="feed-title">
+            <header class="feed-heading">
+              <div>
+                <h2 id="feed-title">Últimos relatos</h2>
+                <p class="muted">Experiências, dúvidas e projetos de quem está na estrada.</p>
+              </div>
+              <button class="button button-primary" id="create-post" type="button">
+                + Criar postagem
+              </button>
+            </header>
+            <p class="feed-status muted" id="feed-status" role="status"></p>
+            <div class="posts" id="posts"></div>
+            <p class="posts-empty panel" id="posts-empty" hidden>
+              Ainda não há relatos sobre este modelo. Use Criar postagem para publicar o primeiro.
+            </p>
+            <nav
+              class="posts-pagination"
+              id="posts-pagination"
+              aria-label="Paginação das publicações"
+              hidden
+            >
+              <span class="muted" id="posts-page-status"></span>
+              <button class="button button-secondary" id="posts-previous" type="button">
+                ← Anterior
+              </button>
+              <div class="posts-pages" id="posts-pages"></div>
+              <button class="button button-secondary" id="posts-next" type="button">
+                Próxima →
+              </button>
+            </nav>
+          </section>
+          <aside class="panel community-context" aria-label="Comunidades">
+            <h2>Comunidades</h2>
+            <div
+              class="community-filters"
+              id="community-filters"
+              role="group"
+              aria-label="Filtrar por comunidade"
+            ></div>
+          </aside>
+        </section>
+      </div>
+    </main>
+    <noscript>
+      <p class="panel-note">Ative o JavaScript para carregar e publicar postagens.</p>
+    </noscript>
+    <p class="notification" id="notification" role="status" hidden></p>
+    <dialog id="post-dialog" aria-labelledby="post-dialog-title">
+      <form class="post-form" id="post-form">
+        <div class="post-form-heading">
+          <button
+            class="icon-button post-close"
+            type="button"
+            data-close
+            aria-label="Fechar formulário"
+          >
+            ×
+          </button>
+          <h2 id="post-dialog-title">Criar postagem</h2>
+          <p class="muted">Uma experiência sua pode ajudar quem está começando.</p>
+        </div>
+        <div class="post-form-row">
+          <div>
+            <label for="post-tag">Tipo de postagem</label>
+            <select id="post-tag" name="tag" required>
+              <option>Relato</option>
+              <option>Dúvida</option>
+              <option>Dica</option>
+              <option>Projeto</option>
+            </select>
+          </div>
+          <div>
+            <label for="post-community">Comunidade</label>
+            <select id="post-community" name="community" required></select>
+          </div>
+        </div>
+        <div>
+          <label for="post-title">Título</label>
+          <input
+            id="post-title"
+            name="title"
+            type="text"
+            placeholder="Sobre o que você quer conversar?"
+            maxlength="120"
+            autofocus
+            required
+          />
+        </div>
+        <div>
+          <label for="post-description">Descrição</label>
+          <textarea
+            id="post-description"
+            name="description"
+            rows="4"
+            placeholder="Conte sua experiência para a comunidade…"
+            maxlength="2000"
+            required
+          ></textarea>
+        </div>
+        <div class="post-form-actions">
+          <p class="muted" id="post-status" role="status"></p>
+          <button class="button button-secondary" type="button" data-close>Cancelar</button>
+          <button class="button button-primary" type="submit">Publicar postagem</button>
+        </div>
+      </form>
+    </dialog>
+    <!-- Modelos dos filtros, postagens e comentários -->
+    <template id="community-filter-template">
+      <button class="community-model" type="button" aria-pressed="false">
+        <span class="avatar" data-field="initials"></span>
+        <span>
+          <strong data-field="name"></strong>
+          <small data-field="count"></small>
+        </span>
+      </button>
+    </template>
+    <template id="post-template">
+      <article class="post">
+        <header class="post-meta">
+          <span class="avatar" data-field="initials"></span>
+          <div class="post-author">
+            <strong data-field="author"></strong>
+            <div class="post-details">
+              <time data-field="date"></time>
+              <span aria-hidden="true">·</span>
+              <span data-field="community"></span>
+            </div>
+          </div>
+          <span class="badge" data-field="tag"></span>
+        </header>
+        <h3 data-field="title"></h3>
+        <p class="muted" data-field="description"></p>
+        <footer class="post-actions">
+          <button class="text-button" type="button" data-action="likes">
+            <span data-icon="heart"></span>
+            Curtir
+            <span data-field="likes">0</span>
+          </button>
+          <button class="text-button" type="button" data-action="comments" aria-expanded="false">
+            <span data-icon="chat"></span>
+            Comentar
+            <span data-field="commentCount">0</span>
+          </button>
+          <button class="text-button" type="button" data-action="useful">
+            <span data-icon="star"></span>
+            Marcar como útil
+            <span data-field="useful">0</span>
+          </button>
+        </footer>
+        <section class="post-comments" aria-label="Comentários da postagem" hidden>
+          <ul class="comment-list"></ul>
+          <form class="comment-form">
+            <label>
+              Seu comentário
+              <textarea name="text" rows="2" maxlength="1000" required></textarea>
+            </label>
+            <p class="comment-status muted" role="status"></p>
+            <button class="button button-secondary" type="submit">Enviar comentário</button>
+          </form>
+        </section>
+      </article>
+    </template>
+    <template id="comment-template">
+      <li class="comment">
+        <header>
+          <strong data-field="author"></strong>
+          <span data-field="date"></span>
+        </header>
+        <p data-field="text"></p>
+      </li>
+    </template>
+  </body>
+</html>

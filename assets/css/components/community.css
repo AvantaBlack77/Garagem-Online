@@ -165,15 +165,6 @@
   border-color: var(--accent-bg);
 }
 
-.feed-label {
-  padding: 6px 10px;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-
 .posts {
   display: grid;
   gap: 16px;
@@ -437,8 +428,39 @@
   .post h3 {
     font-size: 19px;
   }
+}
 
-  .feed-label {
-    display: none;
+.community-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: start;
+  gap: 28px;
+  margin-top: 28px;
+  max-width: 1180px;
+}
+
+.community-model small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+@media (max-width: 1150px) {
+  .community-panel {
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .community-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .community-context {
+    display: block;
+    position: static;
+    grid-row: 1;
   }
 }

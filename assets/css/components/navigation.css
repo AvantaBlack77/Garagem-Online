@@ -42,7 +42,7 @@
   font-size: 14px;
 }
 
-.nav-link:not(:disabled):hover {
+.nav-link:hover {
   background: var(--surface-alt);
   color: var(--text);
 }
@@ -166,16 +166,4 @@
   .header-path .muted {
     display: none;
   }
-}
-
-button.nav-link {
-  width: 100%;
-  border: 0;
-  background: transparent;
-  text-align: left;
-}
-
-.nav-link:disabled {
-  cursor: default;
-  color: var(--muted);
 }

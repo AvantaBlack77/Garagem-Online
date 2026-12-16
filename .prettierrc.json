@@ -7,5 +7,5 @@
   "semi": true,
   "endOfLine": "lf",
   "htmlWhitespaceSensitivity": "ignore",
-  "singleAttributePerLine": true
+  "singleAttributePerLine": false
 }

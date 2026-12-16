@@ -9,9 +9,8 @@ export const posts = [
     tag: 'Dica',
     likes: 87,
     title: 'Antes do próximo rolê: o que você confere?',
-    preview:
+    description:
       'Estou organizando as anotações da minha CG 160 antes de viajar. Vocês usam uma lista no celular ou preferem deixar tudo no papel?',
-    text: 'Um checklist simples faz parte de uma boa viagem. Pneus, iluminação e documentação são pontos para lembrar. Para o procedimento de cada verificação, siga o manual e procure orientação profissional quando necessário.',
   },
   {
     id: 'planejar-personalizacao',
@@ -22,9 +21,8 @@ export const posts = [
     tag: 'Projeto',
     likes: 120,
     title: 'Como organizar um projeto de personalização?',
-    preview:
+    description:
       'Reuni as referências, separei o orçamento e comecei uma lista de etapas. Quero dar uma identidade para a moto e acompanhar a evolução por aqui.',
-    text: 'O começo do meu projeto de personalização: referências reunidas, orçamento definido e um plano para cada etapa. Qual detalhe você escolheria primeiro para dar a sua identidade à moto?',
   },
   {
     id: 'registro-manutencoes',
@@ -35,7 +33,6 @@ export const posts = [
     tag: 'Dúvida',
     likes: 34,
     title: 'Como vocês registram as manutenções?',
-    preview: 'Quero reunir os serviços e comprovantes em um lugar.',
-    text: 'Estou organizando as datas, a quilometragem e os comprovantes dos serviços. Como vocês mantêm esse histórico?',
+    description: 'Quero reunir os serviços e comprovantes em um lugar.',
   },
 ];

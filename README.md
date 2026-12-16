@@ -1,150 +1,115 @@
 # Garagem Online
 
-Garagem Online em HTML, CSS e JavaScript, sem bibliotecas externas ou etapa de build.
-
-## Páginas
-
-- `index.html`: landing page com galeria interativa de motos e acesso à garagem.
-- `home.html`: interface do produto, com pesquisa, guia do veículo, garagem, projetos e comunidade.
+Site em HTML, CSS e JavaScript, com servidor local em Node.js e sem dependências de execução.
 
 ## Executar
 
-Para a apresentação, instale o Node.js e rode no terminal da pasta do projeto:
+Instale o Node.js 22 ou superior e execute na pasta do projeto:
 
 ```sh
 npm start
 ```
 
-Abra **http://localhost:3000/home.html#comunidade**. Não é necessário instalar dependências.
-Para encerrar o servidor, pressione **Ctrl+C** no terminal.
+Abra **http://localhost:3000**. Não é necessário instalar pacotes.
+A comunidade fica em **http://localhost:3000/pages/comunidade.html**.
+Para encerrar o servidor, pressione **Ctrl+C**.
 
-O formulário envia tipo, comunidade, título e descrição para o servidor local. Cada publicação cria um arquivo
-`data/posts/<id>.json` e aparece no início da comunidade. Ao atualizar a página ou reiniciar o
-servidor, as postagens são carregadas novamente desses arquivos.
+## Páginas
 
-Os 25 arquivos `data/posts/exemplo-*.json` são postagens fictícias versionadas para a
-demonstração. O `.gitignore` abre uma exceção para esses exemplos; os JSONs gerados pelo
-formulário continuam apenas no computador.
+- `index.html`: apresentação e galeria de fotos.
+- `pages/inicio.html`: visão geral e atalhos.
+- `pages/guia.html`: aula em vídeo, módulos e pesquisa de conteúdos.
+- `pages/garagem.html`: veículos, ficha da moto e histórico de serviços.
+- `pages/projetos.html`: resumo do projeto e quadro de tarefas.
+- `pages/comunidade.html`: publicações, filtros, paginação e formulário.
 
-O Live Server também exibe o site, mas a publicação de arquivos requer o servidor Node acima.
-Os módulos JavaScript precisam de HTTP; abrir o HTML por duplo clique não carrega os módulos.
-
-No GitHub Pages, publique a branch `main` e a pasta `/ (root)` em **Settings > Pages**.
-Nessa versão estática, os exemplos aparecem e o botão de publicar fica desativado, com uma
-orientação para abrir o servidor local. O GitHub Pages não executa o `server.mjs`.
-
-## Roteiro da demonstração técnica
-
-1. Execute `npm start` e abra a seção Comunidade.
-2. Clique em **Criar postagem**, escolha tipo e comunidade, preencha título e descrição e publique.
-3. Mostre o cartão que apareceu no início da lista.
-4. Abra a pasta `data/posts` no VS Code e mostre o arquivo JSON criado.
-5. Atualize a página para mostrar que a postagem continua salva.
-6. Clique em Curtir ou Marcar como útil, envie um comentário e mostre os campos atualizados
-   no mesmo JSON. Recarregue a página para confirmar a persistência.
-
-Explique o fluxo em quatro partes:
-
-- **HTML (`home.html`):** o formulário coleta tipo, comunidade, título e descrição.
-- **Navegador (`assets/js/components/community.js`):** `preventDefault()` evita recarregar a
-  página; `fetch()` envia um `POST` com `JSON.stringify()` para `/api/posts`.
-- **Node (`server.mjs`):** `JSON.parse()` lê os dados; o servidor valida os campos e usa
-  `writeFile()` para salvar um JSON com identificador, título, descrição e data. A resposta
-  tem status `201`, que indica criação. O `GET /api/posts` lê os arquivos e retorna a lista.
-- **DOM (`community.js` e `assets/js/core/ui.js`):** o JavaScript clona um `<template>`, preenche
-  os textos com `textContent` e insere o cartão com `prepend()`. Na abertura da página,
-  outro `fetch()` busca as postagens salvas usando `GET`.
-
-Uma fala de apoio: “O formulário coleta os dados. O navegador envia um JSON por HTTP.
-O Node salva esse conteúdo em um arquivo e devolve a postagem criada. O JavaScript usa
-essa resposta para preencher um cartão e inseri-lo na página pelo DOM.”
-
-O servidor usa apenas módulos nativos do Node e escuta somente neste computador. É uma
-demonstração local: não há login, banco de dados, edição ou exclusão pela interface.
-Para remover uma postagem de ensaio, apague apenas o JSON correspondente em `data/posts`
-e atualize a página.
-
-### Interações no mesmo arquivo
-
-- `POST /api/posts`: cria a postagem com `author`, `initials`, `tag`, `community`, `title`,
-  `description`, `createdAt`, `likes: 0`, `useful: 0` e `comments: []`.
-- `POST /api/posts/:id/likes`: acrescenta uma curtida.
-- `POST /api/posts/:id/useful`: acrescenta uma marcação de útil.
-- `POST /api/posts/:id/comments`: recebe `{ "text": "Comentário" }` e adiciona
-  um comentário com identificador e data ao array `comments`.
-
-Novas postagens e comentários recebem automaticamente o autor `Usuario`. Não há campos de
-nome nos formulários. Tipo e comunidade ficam lado a lado em telas largas.
-
-As interações leem o arquivo, alteram os dados e gravam o JSON novamente. A resposta atualiza
-os contadores e comentários no DOM. As gravações de interações são sequenciais; um arquivo
-temporário é renomeado ao concluir a gravação para evitar leituras de JSON incompleto.
-Arquivos antigos recebem os campos ausentes ao serem lidos, sem apagar conteúdo existente.
-
-Nesta demonstração, cada clique acrescenta uma reação. Não há identificação de usuário,
-limite de uma reação por pessoa ou opção de desfazer. No GitHub Pages, as interações ficam
-desativadas porque dependem do servidor Node local.
-
-## Formatação
-
-O padrão está em `.prettierrc.json` e `.editorconfig`: indentação com 2 espaços, linhas de até 100 caracteres como referência e atributos HTML separados por linha.
-
-No VS Code, instale a extensão **Prettier** recomendada pelo projeto. A formatação ao salvar já está configurada em `.vscode/settings.json`.
+Cada painel tem seu próprio HTML. O menu usa links entre as páginas e marca a página atual
+com `aria-current="page"`. Os painéis podem ser abertos diretamente e não dependem de hashes.
+O menu lateral e o cabeçalho ficam no HTML de cada página para que os links funcionem sem JavaScript.
 
 ## Organização
 
 ```text
+index.html
+pages/                 # um HTML por painel
 assets/
   css/
-    base.css           # importa os estilos compartilhados
-    core/              # variáveis de tema e estilos básicos
-    components/        # botões, painéis, formulários, guia etc.
-    pages/             # layout específico de cada página
+    base.css           # estilos compartilhados
+    core/              # tema e estilos básicos
+    components/        # menu, formulários, guia, garagem, projetos e comunidade
+    pages/             # layout comum do painel, visão geral e apresentação
   js/
-    core/              # funções de interface e armazenamento
-    data/              # modelos, publicações e projetos de exemplo
-    components/        # uma função por componente
-    pages/             # inicialização da landing page e da home
-  images/              # fotografias e ícones
+    core/              # interface, requisições e normalização de postagens
+    components/        # menu móvel, galeria, pesquisa do guia e comunidade
+    data/              # comunidades e exemplos estáticos
+    pages/             # inicialização das páginas
+  images/              # fotos, marca e ícones
+server.mjs             # arquivos estáticos e API local
+data/posts/            # um JSON por postagem
+tests/                 # verificação das páginas e da API
 ```
 
-A camada de interface é pequena: templates HTML nativos são clonados com `template()` e preenchidos como texto com `fill()`. Ícones, botões e painéis compartilham estilos e utilitários. Os arquivos de página apenas inicializam os componentes; não há roteador, compilação ou framework externo.
+As páginas compartilham o tema e os componentes básicos. Cada uma carrega apenas seus estilos
+e scripts: formulário e feed ficam na comunidade; a pesquisa de aulas fica no guia.
+A interface usa `<template>` para os cartões e preenche textos com `textContent`.
 
-O `home.html` contém os cinco painéis. O menu lateral alterna o painel visível pelo endereço
-(`#inicio`, `#guia`, `#garagem`, `#projetos`, `#comunidade`), sem carregar outra página.
+## Publicações e interações
 
-- **Visão geral:** resumos e atalhos para os outros painéis.
-- **Guia do veículo:** uma aula selecionada, com capa local e player YouTube ao abrir,
-  descrição, ações visuais e seis aulas organizadas em módulos ao lado. O vídeo online é
-  uma apresentação da CG Titan pelo canal Honda Motos Brasil, não um manual técnico de
-  um ano específico. Os módulos usam `<details>`; um filtro curto em `js/pages/home.js`
-  pesquisa os textos. Os demais botões de aula e progresso são demonstrativos.
-- **Minha garagem:** lista de dois veículos e ficha da CG Titan selecionada, com fotografia
-  correspondente ao modelo, quilometragem e histórico coerentes. Adicionar veículo,
-  editar, atualizar km e registrar serviço são ações visuais, sem gravação.
-- **Projetos:** resumo do projeto e quadro de tarefas por etapa, com ações demonstrativas.
-- **Comunidade:** feed e comunidades ao lado. O botão Criar postagem abre uma janela
-  nativa `<dialog>` com o formulário funcional. Ao publicar, o JSON é gravado, a janela
-  fecha e o novo cartão aparece no início do feed com data e comunidade/modelo da moto.
-  Cancelar fecha o formulário sem publicar. Curtir, comentar e marcar como útil gravam as
-  interações no JSON da postagem e continuam disponíveis após atualizar a página.
+O formulário envia tipo, comunidade, título e descrição à API. O servidor valida os campos,
+cria um identificador e salva a postagem em `data/posts/<id>.json`.
+Curtidas, marcações de útil e comentários atualizam esse mesmo arquivo.
+As postagens e interações continuam disponíveis após atualizar a página ou reiniciar o servidor.
 
-A lateral filtra as publicações por CG 160, Biz 125, Pop 110i, Bros 160, Factor 150 ou NMax.
-A opção inicial é sempre Todas as comunidades, sem guardar a seleção entre recarregamentos.
-As contagens vêm das postagens carregadas. O feed filtra primeiro e exibe até oito publicações
-por página, com Anterior, Próxima e números de página. Mudar o filtro volta à primeira página.
-Criar postagem preenche a comunidade selecionada; ao publicar, a lista e as contagens são
-atualizadas, voltando à primeira página para mostrar a nova publicação.
+| Rota                           | Função                                                     |
+| ------------------------------ | ---------------------------------------------------------- |
+| `GET /api/posts`               | Lista as postagens, das mais recentes para as mais antigas |
+| `POST /api/posts`              | Cria uma postagem                                          |
+| `POST /api/posts/:id/likes`    | Acrescenta uma curtida                                     |
+| `POST /api/posts/:id/useful`   | Acrescenta uma marcação de útil                            |
+| `POST /api/posts/:id/comments` | Adiciona um comentário com `{ "text": "Comentário" }`      |
 
-Os estilos dos novos painéis ficam em `assets/css/pages/home.css`, reutilizando botões,
-painéis e campos compartilhados. A lista em `assets/js/data/communities.js` é compartilhada
-pelo filtro, pelo formulário e pela validação do Node. Não há bibliotecas externas.
+O fluxo passa pelo formulário em `pages/comunidade.html`, pelo componente
+`assets/js/components/community.js` e pelo servidor em `server.mjs`.
+As requisições JSON usam `assets/js/core/api.js`. Os valores padrão das postagens ficam em
+`assets/js/core/posts.js`, compartilhado pelo navegador e pelo servidor.
 
-A marca usa a imagem fornecida pelo projeto, com um recorte visual da moto
-em CSS. O arquivo original permanece intacto em `assets/images/garagem-online-logo.jpeg`.
+As gravações de interações passam por uma fila para preservar os contadores e comentários.
+Cada atualização grava um arquivo temporário e o renomeia ao terminar, evitando leituras de
+JSON incompleto. Postagens antigas recebem os campos ausentes ao serem lidas.
 
-Guia, garagem e projetos usam dados fixos para a demonstração. Os dados anteriores em
-`localStorage` são preservados, mas não alimentam essas fichas. Não há login nem sincronização
-entre dispositivos. Consulte o manual da moto para especificações técnicas.
+Os 25 arquivos `exemplo-*.json` são dados fictícios versionados. As publicações criadas pelo
+formulário ficam apenas no computador, conforme o `.gitignore`.
+Para remover uma publicação de ensaio, apague somente seu JSON e atualize a página.
 
-Os estilos responsivos de cada componente ficam no seu próprio arquivo; `css/pages/` concentra o layout das páginas.
+## Versão estática
+
+O site também funciona pelo Live Server e pelo GitHub Pages. No GitHub, publique a branch
+`main`, pasta `/ (root)`, em **Settings > Pages**.
+
+Esses ambientes não executam o servidor Node. A comunidade mostra os exemplos de
+`assets/js/data/posts.js` e desativa publicação e interações. Para gravar dados, use `npm start`.
+Os módulos JavaScript precisam de HTTP; abrir o HTML por duplo clique não carrega os módulos.
+
+## Limites da demonstração
+
+Guia, garagem e projetos usam conteúdo fixo. Os botões de edição, troca de veículo,
+progresso e tarefas são demonstrativos. A pesquisa do guia filtra as seis aulas.
+O vídeo é uma apresentação da CG Titan pelo canal Honda Motos Brasil.
+
+Não há login, banco de dados, edição ou exclusão pela interface. Novas publicações e
+comentários usam o autor `Usuario`. Cada clique acrescenta uma reação; não há limite por
+pessoa nem opção de desfazer. O servidor escuta somente neste computador.
+
+## Formatação e verificação
+
+O padrão está em `.prettierrc.json` e `.editorconfig`: dois espaços, finais de linha LF e
+largura de referência de 100 caracteres. Tags curtas ficam na mesma linha; tags longas são
+quebradas automaticamente. O VS Code está configurado para formatar ao salvar com Prettier.
+
+Para verificar as páginas e o fluxo da API:
+
+```sh
+npm test
+```
+
+Os testes usam uma cópia temporária dos arquivos e não alteram as postagens do projeto.
