@@ -52,7 +52,14 @@
   color: var(--text);
 }
 
+.post-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
 .post-form input,
+.post-form select,
 .post-form textarea {
   font-size: 15px;
   line-height: 1.6;
@@ -72,12 +79,19 @@
 }
 
 .post-form-actions {
-  display: grid;
-  gap: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
 }
 
 .post-form-actions p {
+  flex-basis: 100%;
   font-size: 13px;
+}
+
+.post-form-actions p:empty {
+  display: none;
 }
 
 .post-form-actions .button {
@@ -169,7 +183,10 @@
   overflow-wrap: anywhere;
 }
 
-.post-author > span {
+.post-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 7px;
   font-size: 12px;
   color: var(--muted);
 }
@@ -195,6 +212,7 @@
 
 .post-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   padding-top: 12px;
   margin-top: 16px;
@@ -202,11 +220,94 @@
 }
 
 .post-actions .text-button {
-  padding: 7px 12px;
+  padding: 6px 8px;
   border-radius: 6px;
-  background: var(--surface-alt);
-  font-size: 14px;
+  background: transparent;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.post-actions .text-button:hover {
   color: var(--text);
+  background: var(--surface-alt);
+}
+
+.post-actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.post-actions [data-field] {
+  font-variant-numeric: tabular-nums;
+}
+
+.post-comments {
+  border-top: 1px solid var(--border);
+  margin-top: 12px;
+  padding-top: 20px;
+}
+
+.comment-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.comment {
+  border-left: 2px solid var(--border);
+  padding: 0 0 0 14px;
+  margin-bottom: 20px;
+}
+
+.comment header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.comment header span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.comment p {
+  margin-top: 8px;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.comment-form {
+  display: grid;
+  gap: 12px;
+}
+
+.comment-form label {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+}
+
+.comment-form textarea {
+  resize: vertical;
+}
+
+.comment-form button {
+  justify-self: end;
+}
+
+.comment-status {
+  font-size: 12px;
+}
+
+.comment-status:empty {
+  display: none;
+}
+
+.post-actions .icon {
+  width: 16px;
+  height: 16px;
 }
 
 .community-context {
@@ -254,6 +355,10 @@
 }
 
 @media (max-width: 600px) {
+  .post-form-row {
+    grid-template-columns: 1fr;
+  }
+
   .feed-heading {
     align-items: flex-start;
     flex-direction: column;

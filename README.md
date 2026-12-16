@@ -18,7 +18,7 @@ npm start
 Abra **http://localhost:3000/home.html#comunidade**. Não é necessário instalar dependências.
 Para encerrar o servidor, pressione **Ctrl+C** no terminal.
 
-O formulário envia título e descrição para o servidor local. Cada publicação cria um arquivo
+O formulário envia tipo, comunidade, título e descrição para o servidor local. Cada publicação cria um arquivo
 `data/posts/<id>.json` e aparece no início da comunidade. Ao atualizar a página ou reiniciar o
 servidor, as postagens são carregadas novamente desses arquivos.
 
@@ -36,14 +36,16 @@ orientação para abrir o servidor local. O GitHub Pages não executa o `server.
 ## Roteiro da demonstração técnica
 
 1. Execute `npm start` e abra a seção Comunidade.
-2. Clique em **Criar postagem**, preencha título e descrição e clique em **Publicar postagem**.
+2. Clique em **Criar postagem**, escolha tipo e comunidade, preencha título e descrição e publique.
 3. Mostre o cartão que apareceu no início da lista.
 4. Abra a pasta `data/posts` no VS Code e mostre o arquivo JSON criado.
 5. Atualize a página para mostrar que a postagem continua salva.
+6. Clique em Curtir ou Marcar como útil, envie um comentário e mostre os campos atualizados
+   no mesmo JSON. Recarregue a página para confirmar a persistência.
 
 Explique o fluxo em quatro partes:
 
-- **HTML (`home.html`):** o formulário tem dois campos e um evento de envio.
+- **HTML (`home.html`):** o formulário coleta tipo, comunidade, título e descrição.
 - **Navegador (`assets/js/components/community.js`):** `preventDefault()` evita recarregar a
   página; `fetch()` envia um `POST` com `JSON.stringify()` para `/api/posts`.
 - **Node (`server.mjs`):** `JSON.parse()` lê os dados; o servidor valida os campos e usa
@@ -61,6 +63,27 @@ O servidor usa apenas módulos nativos do Node e escuta somente neste computador
 demonstração local: não há login, banco de dados, edição ou exclusão pela interface.
 Para remover uma postagem de ensaio, apague apenas o JSON correspondente em `data/posts`
 e atualize a página.
+
+### Interações no mesmo arquivo
+
+- `POST /api/posts`: cria a postagem com `author`, `initials`, `tag`, `community`, `title`,
+  `description`, `createdAt`, `likes: 0`, `useful: 0` e `comments: []`.
+- `POST /api/posts/:id/likes`: acrescenta uma curtida.
+- `POST /api/posts/:id/useful`: acrescenta uma marcação de útil.
+- `POST /api/posts/:id/comments`: recebe `{ "text": "Comentário" }` e adiciona
+  um comentário com identificador e data ao array `comments`.
+
+Novas postagens e comentários recebem automaticamente o autor `Usuario`. Não há campos de
+nome nos formulários. Tipo e comunidade ficam lado a lado em telas largas.
+
+As interações leem o arquivo, alteram os dados e gravam o JSON novamente. A resposta atualiza
+os contadores e comentários no DOM. As gravações de interações são sequenciais; um arquivo
+temporário é renomeado ao concluir a gravação para evitar leituras de JSON incompleto.
+Arquivos antigos recebem os campos ausentes ao serem lidos, sem apagar conteúdo existente.
+
+Nesta demonstração, cada clique acrescenta uma reação. Não há identificação de usuário,
+limite de uma reação por pessoa ou opção de desfazer. No GitHub Pages, as interações ficam
+desativadas porque dependem do servidor Node local.
 
 ## Formatação
 
@@ -102,7 +125,9 @@ O `home.html` contém os cinco painéis. O menu lateral alterna o painel visíve
 - **Projetos:** resumo do projeto e quadro de tarefas por etapa, com ações demonstrativas.
 - **Comunidade:** feed e comunidades ao lado. O botão Criar postagem abre uma janela
   nativa `<dialog>` com o formulário funcional. Ao publicar, o JSON é gravado, a janela
-  fecha e o novo cartão aparece no início do feed. Responder e marcar como útil são visuais.
+  fecha e o novo cartão aparece no início do feed com data e comunidade/modelo da moto.
+  Cancelar fecha o formulário sem publicar. Curtir, comentar e marcar como útil gravam as
+  interações no JSON da postagem e continuam disponíveis após atualizar a página.
 
 Os estilos dos novos painéis ficam em `assets/css/pages/home.css`, reutilizando botões,
 painéis e campos compartilhados. Nenhuma biblioteca ou arquivo JavaScript foi adicionado.

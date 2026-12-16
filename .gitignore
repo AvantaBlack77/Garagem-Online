@@ -1,4 +1,5 @@
 node_modules/
 .codex/
 data/posts/*.json
+data/posts/*.tmp
 !data/posts/exemplo-*.json

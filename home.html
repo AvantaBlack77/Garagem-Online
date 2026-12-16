@@ -1104,6 +1104,28 @@
             Uma experiência sua pode ajudar quem está começando.
           </p>
         </div>
+        <div class="post-form-row">
+          <div>
+            <label for="post-tag">Tipo de postagem</label>
+            <select id="post-tag" name="tag" required>
+              <option>Relato</option>
+              <option>Dúvida</option>
+              <option>Dica</option>
+              <option>Projeto</option>
+            </select>
+          </div>
+          <div>
+            <label for="post-community">Comunidade</label>
+            <select
+              id="post-community"
+              name="community"
+              required
+            >
+              <option value="Honda CG 160">Honda CG 160</option>
+              <option value="Yamaha NMax">Yamaha NMax</option>
+            </select>
+          </div>
+        </div>
         <div>
           <label for="post-title">
             Título
@@ -1136,9 +1158,14 @@
             class="muted"
             id="post-status"
             role="status"
+          ></p>
+          <button
+            class="button button-secondary"
+            type="button"
+            data-close
           >
-            Seu relato pode ajudar outro motociclista.
-          </p>
+            Cancelar
+          </button>
           <button
             class="button button-primary"
             type="submit"
@@ -1158,7 +1185,11 @@
           ></span>
           <div class="post-author">
             <strong data-field="author"></strong>
-            <span data-field="date"></span>
+            <div class="post-details">
+              <time data-field="date"></time>
+              <span aria-hidden="true">·</span>
+              <span data-field="community"></span>
+            </div>
           </div>
           <span
             class="badge"
@@ -1171,10 +1202,43 @@
           data-field="preview"
         ></p>
         <footer class="post-actions">
-          <button class="text-button" type="button">Responder</button>
-          <button class="text-button" type="button">Marcar como útil</button>
+          <button class="text-button" type="button" data-action="likes">
+            <span data-icon="heart"></span>
+            Curtir
+            <span data-field="likes">0</span>
+          </button>
+          <button class="text-button" type="button" data-action="comments" aria-expanded="false">
+            <span data-icon="chat"></span>
+            Comentar
+            <span data-field="commentCount">0</span>
+          </button>
+          <button class="text-button" type="button" data-action="useful">
+            <span data-icon="star"></span>
+            Marcar como útil
+            <span data-field="useful">0</span>
+          </button>
         </footer>
+        <section class="post-comments" aria-label="Comentários da postagem" hidden>
+          <ul class="comment-list"></ul>
+          <form class="comment-form">
+            <label>
+              Seu comentário
+              <textarea name="text" rows="2" maxlength="1000" required></textarea>
+            </label>
+            <p class="comment-status muted" role="status"></p>
+            <button class="button button-secondary" type="submit">Enviar comentário</button>
+          </form>
+        </section>
       </article>
+    </template>
+    <template id="comment-template">
+      <li class="comment">
+        <header>
+          <strong data-field="author"></strong>
+          <span data-field="date"></span>
+        </header>
+        <p data-field="text"></p>
+      </li>
     </template>
   </body>
 </html>

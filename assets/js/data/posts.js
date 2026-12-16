@@ -2,6 +2,8 @@
 export const posts = [
   {
     id: 'checklist-antes-do-role',
+    community: 'Honda CG 160',
+    createdAt: '2026-12-15T16:00:00.000Z',
     author: 'MecânicoRaiz',
     initials: 'MR',
     tag: 'Dica',
@@ -13,6 +15,8 @@ export const posts = [
   },
   {
     id: 'planejar-personalizacao',
+    community: 'Honda CG 160',
+    createdAt: '2026-12-15T15:00:00.000Z',
     author: 'MotoLivre',
     initials: 'ML',
     tag: 'Projeto',
@@ -24,6 +28,8 @@ export const posts = [
   },
   {
     id: 'registro-manutencoes',
+    community: 'Honda CG 160',
+    createdAt: '2026-12-15T14:00:00.000Z',
     author: 'AgroMotos',
     initials: 'AM',
     tag: 'Dúvida',
