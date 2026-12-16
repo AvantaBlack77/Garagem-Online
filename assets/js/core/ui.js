@@ -12,10 +12,12 @@ export function renderIcons(root = document) {
   });
 }
 
+// Cópia do modelo HTML para um novo cartão.
 export function template(id) {
   return document.getElementById(id).content.firstElementChild.cloneNode(true);
 }
 
+// Preenchimento dos campos sem interpretar HTML.
 export function fill(root, values) {
   Object.entries(values).forEach(([name, value]) => {
     const field = root.querySelector('[data-field="' + name + '"]');

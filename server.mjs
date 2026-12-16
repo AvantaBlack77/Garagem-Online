@@ -21,6 +21,7 @@ function reject(status, message) {
   throw Object.assign(new Error(message), { status });
 }
 
+// Leitura do JSON enviado pelo navegador.
 async function readJson(request) {
   let body = '';
   for await (const chunk of request) {
@@ -58,11 +59,13 @@ async function listPosts(response) {
 async function createPost(request, response) {
   const data = await readJson(request);
 
+  // Leitura e limpeza dos campos.
   const title = typeof data?.title === 'string' ? data.title.trim() : '';
   const description = typeof data?.description === 'string' ? data.description.trim() : '';
   const community = data?.community ?? 'Honda CG 160';
   const tag = data?.tag ?? 'Relato';
 
+  // Conferência de tipo, comunidade e tamanho.
   if (!['Relato', 'Dúvida', 'Dica', 'Projeto'].includes(tag)) {
     reject(400, 'Selecione um tipo de postagem válido.');
   }
@@ -79,6 +82,7 @@ async function createPost(request, response) {
     return;
   }
 
+  // Identificador, data e contadores iniciais.
   const post = {
     id: randomUUID(),
     author: 'Usuario',
@@ -93,9 +97,11 @@ async function createPost(request, response) {
     comments: [],
   };
 
+  // Um arquivo JSON por postagem.
   await writeFile(resolve(postsFolder, `${post.id}.json`), JSON.stringify(post, null, 2) + '\n', {
     flag: 'wx',
   });
+  // Confirma a criação e devolve a postagem completa.
   sendJson(response, 201, post);
 }
 
@@ -169,6 +175,7 @@ const server = createServer(async (request, response) => {
   try {
     const { pathname } = new URL(request.url, 'http://localhost');
 
+    // GET consulta as postagens; POST cria uma nova.
     if (pathname === '/api/posts') {
       if (request.method === 'GET') return await listPosts(response);
       if (request.method === 'POST') return await createPost(request, response);

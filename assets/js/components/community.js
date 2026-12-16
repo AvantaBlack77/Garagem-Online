@@ -16,7 +16,7 @@ function formatDate(value) {
     : 'Data não informada';
 }
 
-// Cartão da postagem e suas interações.
+// Montagem do cartão a partir do template HTML.
 function createPostCard(post, interactive = false, onUpdate = () => {}) {
   const card = template('post-template');
   const comments = card.querySelector('.post-comments');
@@ -209,6 +209,7 @@ export async function initCommunity() {
   // Exemplos para a versão estática, sem o servidor Node.
   renderFeed();
 
+  // Carregamento das postagens salvas no servidor.
   try {
     allPosts = (await requestJson('/api/posts')).map(completePost);
     interactive = true;
@@ -219,11 +220,13 @@ export async function initCommunity() {
     return;
   }
 
+  // Publicação sem recarregar a página.
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     button.disabled = true;
     status.textContent = 'Publicando…';
 
+    // Dados preenchidos no formulário.
     const post = {
       tag: form.elements.tag.value,
       community: form.elements.community.value,
@@ -232,8 +235,10 @@ export async function initCommunity() {
     };
 
     try {
+      // Aguarda a confirmação de gravação no servidor.
       const result = completePost(await requestJson('/api/posts', { method: 'POST', data: post }));
 
+      // Nova postagem no início do feed.
       allPosts.unshift(result);
       if (selectedCommunity) selectedCommunity = result.community;
       page = 1;
